@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Gautam N Chipkar — Choose Your World</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Gautam N Chipkar — Career Adventure</title>
+<style>@font-face{font-family:Inter;src:url(/game/vendor/inter.woff2);font-weight:100 900;font-display:swap}</style>
 <style>
   :root{
     --accent:#7c3aed;
@@ -276,7 +275,49 @@
   .desktop-only{ display:block; }
   .touch-device .desktop-only.hide-on-touch{ display:none; }
 </style>
-</head>
+<style>
+:root{--panel:#101f27da;--text-dim:#e1e6dc;--cyan:#ffd074}
+#hud,#hud h3,.icon-btn,#compass,#quest-panel .qprog{font-family:Inter,sans-serif}
+#hud .hud-panel{padding:14px 15px;width:192px;min-width:0;border-radius:14px}
+#hud h3{color:#ffda92;font-size:12px}
+#hud .track,#quest-panel .quest-row{font-size:12px;color:#ebf4f6}
+#top-right-controls{z-index:26;gap:6px}.icon-btn{font-size:12px;letter-spacing:0;padding:10px 14px;font-weight:600}
+#minimap-widget,#minimap-widget .frame{width:132px}#minimap-widget .frame{height:132px;border-radius:50%}
+#minimap-widget{pointer-events:none}#minimap-widget .expand-hint{display:none}
+#compass{bottom:56px;font-size:11px;color:#ffdc91}
+#keys-help{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 12px Inter;pointer-events:none;background:#142128bf;padding:9px 16px;border-radius:12px}
+#interact-prompt{bottom:105px;white-space:nowrap}
+#bee-tip{top:78px;pointer-events:none}
+#map-overlay{gap:20px}#map-title{white-space:nowrap}
+#map-canvas{width:min(55vw,74vh);height:auto}
+#destinations{width:200px;display:grid;gap:6px;max-height:74vh;overflow:auto}
+#destinations button{padding:10px;background:#18232d;color:white;border:1px solid #ffffff35;cursor:pointer;text-align:left;border-radius:9px;font:600 13px Inter}
+#destinations button:hover{color:#ffcd74}
+#map-close{z-index:2}
+#info-card{max-height:86dvh}#game-canvas{touch-action:none;cursor:grab}
+.touch-device #keys-help{display:none}
+.touch-device #compass{bottom:15px}
+.touch-device #joystick-zone{background:#10253555;border:2px solid #fff9}#joystick-knob{background:#fff9}.touch-device #btn-interact-mobile{background:#ffce65;color:#221508}
+.touch-device #interact-prompt.show{display:block!important;bottom:165px}
+.touch-device #interact-prompt kbd{display:none}
+@media(max-width:800px),(max-height:510px){
+#hud{top:10px;left:10px}
+#hud .hud-panel{width:auto;padding:10px 11px}
+#hud h3{font-size:10px;margin:0}#hud .hud-panel:first-child{pointer-events:auto;cursor:pointer}#hud{z-index:27}#hud h3:after{content:"  ▾"}#hud.expanded #discover-list,#hud.expanded #quest-panel{display:block!important}#hud.expanded #discover-list{margin-top:6px}#hud.expanded .hud-panel{min-width:164px}
+#discover-list,#quest-panel,#keys-help,#bee-tip,.desktop-only,#compass{display:none!important}
+#top-right-controls{top:10px;right:10px}
+#minimap-widget,.touch-device #minimap-widget{width:90px;right:10px;top:60px}
+#minimap-widget .frame,.touch-device #minimap-widget .frame{width:90px;height:90px}
+#clock-time{font-size:10px}#minimap-widget .clock-strip{padding:6px}
+#map-overlay{flex-direction:column;gap:9px}
+#map-canvas{width:min(83vw,43dvh)}
+#destinations{width:90vw;grid-template-columns:1fr 1fr;max-height:34dvh}
+#destinations button{font-size:11px;padding:8px}
+#map-title{top:16px;font-size:10px}
+#map-close{top:10px;right:10px}#interact-prompt{max-width:88%;white-space:normal}
+}
+@media(max-height:520px){#map-overlay{flex-direction:row}#destinations{width:47%;max-height:67dvh}#map-canvas{width:67dvh}}
+</style></head>
 <body>
 <div id="app">
 
@@ -309,7 +350,7 @@
   <!-- GAME SHELL -->
   <div id="game-shell">
     <canvas id="game-canvas"></canvas>
-    <div id="crosshair"></div>
+    <div id="keys-help">WASD &nbsp; Move　·　Drag &nbsp; Look　·　Space &nbsp; Jump　·　E &nbsp; Interact</div>
 
     <div id="hud">
       <div class="hud-panel">
@@ -323,9 +364,9 @@
     </div>
 
     <div id="top-right-controls">
-      <div class="icon-btn desktop-only" id="btn-website-ingame">🌐 WEBSITE</div>
-      <div class="icon-btn" id="btn-map">🗺 MAP <span class="desktop-only">(M)</span></div>
-      <div class="icon-btn desktop-only" id="btn-pause">⏸ MENU <span class="desktop-only">(ESC)</span></div>
+      <div class="icon-btn desktop-only" id="btn-website-ingame">Website ↗</div>
+      <div class="icon-btn" id="btn-map">Map <span class="desktop-only">(M)</span></div>
+      <div class="icon-btn" id="btn-pause">MENU <span class="desktop-only">(ESC)</span></div>
     </div>
 
     <div id="minimap-widget">
@@ -374,9 +415,9 @@
 
   <!-- MAP -->
   <div id="map-overlay">
-    <div id="map-title">GAUTAM'S WORLD — MAP</div>
+    <div id="map-title">MAP · FAST TRAVEL</div>
     <button id="map-close">✕</button>
-    <canvas id="map-canvas" width="560" height="560"></canvas>
+    <canvas id="map-canvas" width="560" height="560"></canvas><div id="destinations"></div>
   </div>
 
   <!-- PAUSE -->
@@ -398,6 +439,7 @@
 <script>
   window.PORTFOLIO_URL = window.PORTFOLIO_URL || (typeof window !== 'undefined' && window.location.origin && !window.location.origin.includes('file://') ? window.location.origin : "https://gautamnc-portfolio.vercel.app/");
 </script>
+<script src="/game/profile.js"></script>
 <script>
 /* =========================================================================
    GAUTAM'S WORLD — voxel-inspired portfolio exploration
@@ -406,176 +448,31 @@
    ========================================================================= */
 const PORTFOLIO_URL = window.PORTFOLIO_URL || "https://gautamnc-portfolio.vercel.app/";
 
-const DATA = {
-  about: {
-    name: "Gautam N. Chipkar",
-    role: "AI & Data Science Engineer",
-    tagline: "I don't just build AI models. I ship AI to business.",
-    paragraphs: [
-      "I’m Gautam N. Chipkar, a final-year AI & Data Science student at SGBIT, Belagavi, focused on building AI systems that move beyond demos and into the real world.",
-      "My work sits at the intersection of Generative AI, LLMs, RAG, Computer Vision, and backend engineering. I enjoy understanding what happens beneath the frameworks — from embeddings and retrieval pipelines to model inference and APIs — and turning those pieces into systems that are grounded, reliable, and production-ready.",
-      "I’ve built AI solutions across precision agriculture, disaster intelligence, urban safety, and smart infrastructure, and have been a 3× National Hackathon Finalist along the way.",
-      "Currently, I’m an AI/ML Intern at Samruddhi Organics, where I lead the technology team and work on NutriPalm AI, an AI-powered precision agriculture platform designed to help farmers make smarter, data-driven decisions.",
-      "I’m especially interested in AI engineering, LLM applications, RAG systems, and taking AI from an idea → prototype → production.",
-      "🚀 I don't just build AI models. I ship AI to business."
-    ]
-  },
-  experience: [
-    {
-      organization: "Infosys Springboard 6.0",
-      role: "Python Developer Intern",
-      type: "Industrial Internship",
-      duration: "October 2025 – February 2026",
-      description: "Worked on a real-time contactless Human–Computer Interaction system that enables system volume control using hand gestures.",
-      keyPoints: [
-        "Built a real-time hand gesture recognition pipeline using Python, OpenCV and MediaPipe.",
-        "Implemented gesture-based volume control using hand landmarks, pinch detection and finger-count logic.",
-        "Integrated Pycaw for system-level audio control.",
-        "Refactored the solution for Android deployment using Kivy and Buildozer."
-      ],
-      tags: ["Python","OpenCV","MediaPipe","Pycaw","Kivy","Buildozer"]
-    },
-    {
-      organization: "Cognifyz Technologies",
-      role: "Machine Learning Intern",
-      type: "Data Science & ML",
-      duration: "January 2026 – February 2026",
-      description: "Worked on real-world data analysis and machine learning tasks, focusing on transforming raw datasets into useful analytical insights.",
-      keyPoints: [
-        "Collected, cleaned and interpreted datasets.",
-        "Assisted in developing and optimizing machine learning models.",
-        "Applied statistical analysis and ML techniques to generate data-driven insights."
-      ],
-      tags: ["Python","Machine Learning","Data Science","Data Analysis","Statistics"]
-    },
-    {
-      organization: "Sofzenix IT Solutions LLP",
-      role: "AI / Automation Intern",
-      type: "Industrial Internship",
-      duration: "July 2026 – Present",
-      current: true,
-      description: "Contributing to the development of AI-driven automation and enterprise software solutions across backend services, AI components, application architecture and workflow automation.",
-      keyPoints: [
-        "Contributing to AI-driven automation and enterprise software development using Python, FastAPI, REST APIs and modern AI tooling.",
-        "Worked on SmartAI CRM, an AI-powered CRM platform involving AI assistant workflows, analytics, lead/contact management, sales processes, document management and workflow automation.",
-        "Currently contributing to the Sofzenix eSign & Intelligent Document Automation Platform for document generation, approval, electronic signing, storage, auditing and analysis.",
-        "Working across document intelligence: OCR/PDF extraction, document classification, key-value extraction, contract clause analysis, semantic search and AI assistants."
-      ],
-      tags: ["AI / Automation","Python","FastAPI","React","TypeScript","LangChain","OpenAI","Gemini","Docker","REST APIs"]
-    },
-    {
-      organization: "Samruddhi Organics",
-      role: "AI Intern | Project Lead",
-      type: "AI/ML Engineering",
-      duration: "July 2026 – Present",
-      current: true,
-      featured: true,
-      projectName: "NutriPalm AI",
-      projectSubtitle: "Precision Agriculture & Farm Intelligence Platform",
-      description: "Building NutriPalm AI, an end-to-end precision agriculture platform that combines AI, GIS, satellite intelligence, OCR, weather data and Digital Twin technology to help farmers make data-driven agricultural decisions.",
-      keyPoints: [
-        "Building GIS-based farm mapping with GPS-assisted boundary surveying, interactive polygon editing, satellite basemaps and GeoJSON spatial data.",
-        "Integrating Sentinel-2 satellite data for NDVI, vegetation health and crop-stress analysis.",
-        "Engineered a Python/Tesseract soil-report OCR pipeline extracting N, P, K, pH, EC and micronutrients.",
-        "Building an AI fertilizer recommendation engine generating dosage calculations, yield projections and ROI insights.",
-        "Developing a Digital Twin representation of farm plots combining soil, environmental, crop and spatial data."
-      ],
-      tags: ["AI/ML","Python","FastAPI","React","TypeScript","Supabase","PostgreSQL","GIS","Sentinel-2","OCR","Digital Twin"]
-    }
-  ],
-  techStack: [
-    {name:"Python", cat:"Language", color:"#38BDF8"},
-    {name:"SQL", cat:"Data", color:"#F59E0B"},
-    {name:"LLMs", cat:"AI", color:"#A78BFA"},
-    {name:"Agentic AI", cat:"AI", color:"#34D399"},
-    {name:"RAG", cat:"AI", color:"#60A5FA"},
-    {name:"Computer Vision", cat:"AI", color:"#F472B6"},
-    {name:"Git", cat:"Tooling", color:"#FB923C"},
-    {name:"GitHub", cat:"Tooling", color:"#EDEDED"},
-    {name:"MediaPipe", cat:"AI", color:"#38BDF8"},
-    {name:"Matplotlib", cat:"Data", color:"#93C5FD"},
-    {name:"NumPy", cat:"Data", color:"#67E8F9"},
-    {name:"LangChain", cat:"AI", color:"#FBBF24"},
-    {name:"LangGraph", cat:"AI", color:"#C084FC"},
-    {name:"TensorFlow", cat:"AI", color:"#F97316"},
-    {name:"Hugging Face", cat:"AI", color:"#FACC15"}
-  ],
-  projects: [
-    {title:"Disaster Vision QA System", description:"Vision-language model answering disaster scene questions using BLIP, with a hardware-efficient architecture supporting LLaVA for high-end deployment.", tags:["Python","PyTorch","BLIP","VQA"], link:"https://github.com/gee-46/-Disaster-VQA-Response-System"},
-    {title:"PPE Detection System", description:"Real-time Personal Protective Equipment compliance system utilizing computer vision to detect helmets, safety vests, and site gear with instant violation alerts.", tags:["YOLO","Computer Vision","PyTorch","Deep Learning"], link:"https://github.com/gee-46/ppe-detection-system"},
-    {title:"SlumSafe AI – Urban Risk Intelligence", description:"AI-driven geospatial and computer vision platform analyzing informal settlement hazards, structural density, and disaster vulnerability.", tags:["GeoAI","Computer Vision","PyTorch","AI for Good"], link:"https://github.com/gee-46/SlumSafe-AI"},
-    {title:"Gesture-Based Volume Control", description:"Computer vision application that controls system volume using real-time hand gesture recognition and distance mapping.", tags:["OpenCV","MediaPipe","Computer Vision"], link:"https://github.com/gee-46/gesture-volume-control"}
-  ],
-  achievements: [
-    {badge:"4TH PLACE", scope:"100+ Teams", title:"4th Place — InnovateX 4.0", description:"24-hour international tech fest hackathon at Presidency University, Bengaluru, competing among 100+ teams. Developed an AI-driven solution addressing a real-world problem and secured 4th place overall.", footer:"Presidency University, Bengaluru"},
-    {badge:"8TH PLACE OVERALL", scope:"Top 40 · 120+ Teams", title:"8th Place — TechVerse Hackathon", description:"24-hour hackathon at Beaary's Institute of Technology, Mangalore. Advanced to the Top 40 from 120+ teams, then competed in the Rural Tech domain, securing 3rd place in the domain and 8th overall.", footer:"Beaary's Institute of Technology, Mangalore"},
-    {badge:"SEMI-FINALIST", scope:"80,000+ Participants", title:"Semi-Finalist — The Economic Times AI Hackathon 2.0", description:"Qualified for Round 2 among 80,000+ participants in the online AI hackathon.", footer:"The Economic Times AI Hackathon 2.0"},
-    {badge:"BEST PERFORMANCE", scope:"2,000+ Teams", title:"Best Performance Certificate — SkilStation Summer School Hackathon", description:"Competed among 2,000+ teams, qualified for the final round, and received a Best Performance Certificate for strong performance.", footer:"SkilStation Summer School Hackathon"}
-  ],
-  certifications: {
-    intro: "Industry-verified credentials in Cloud AI workloads, Machine Learning, Computer Vision, and Software Engineering:",
-    items: [
-      {
-        name: "Microsoft Certified: Azure AI Fundamentals (AI-900)",
-        issuer: "Microsoft",
-        date: "August 14, 2026",
-        credentialId: "E271F90AD6EFEDEA",
-        certNumber: "32B6BF-D8FC8Q",
-        note: "Demonstrated foundational mastery of machine learning workloads, computer vision, natural language processing, conversational AI, and responsible generative AI on Microsoft Azure.",
-        link: "https://learn.microsoft.com/en-us/users/gautamchipkar"
-      },
-      {
-        name: "Python for Data Science, AI & Development",
-        issuer: "IBM (via Coursera)",
-        date: "June 11, 2025",
-        credentialId: "MN0BI8K17DK0",
-        note: "Authorized by IBM. Comprehensive mastery of core Python programming, NumPy arrays, Pandas dataframes, REST APIs, web scraping, and foundational AI application pipelines.",
-        link: "https://coursera.org/verify/MN0BI8K17DK0"
-      },
-      {
-        name: "Internship 6.0: GestureVolume (Contactless HCI)",
-        issuer: "Infosys Springboard",
-        date: "January 27, 2026",
-        note: "Certificate of Completion for building a real-time contactless human-computer interaction system utilizing OpenCV, MediaPipe hand landmark tracking, and Pycaw audio control.",
-        link: "https://verify.onwingspan.com"
-      },
-      {
-        name: "Best Performance Certificate",
-        issuer: "SkilStation Summer School Hackathon",
-        note: "Awarded for qualifying to the final round among 2,000+ competing teams."
-      }
-    ]
-  },
-  openSource: {
-    stats: [
-      {value:"180+", label:"Day Streak", sub:"Daily active coding"},
-      {value:"1000+", label:"Contributions", sub:"Commits · PRs · Repos"},
-      {value:"2+", label:"Major Orgs", sub:"Airbnb · Next.js · MCP · HF"},
-      {value:"100%", label:"Merge Rate", sub:"On production codebases"}
-    ],
-    items: [
-      {title:"Contributor — Airbnb Omniduct", repo:"airbnb/omniduct", link:"https://github.com/airbnb/omniduct"},
-      {title:"Contributor — Next.js", repo:"vercel/next.js", link:"https://github.com/vercel/next.js"},
-      {title:"Contributor — Model Context Protocol (Python SDK)", repo:"modelcontextprotocol/python-sdk", link:"https://github.com/modelcontextprotocol/python-sdk"},
-      {title:"Contributor — Hugging Face Hub", repo:"huggingface/huggingface_hub", link:"https://github.com/huggingface/huggingface_hub"}
-    ]
-  },
-  contact: {
-    github: "https://github.com/gee-46",
-    linkedin: "https://www.linkedin.com/in/gautam-n-chipkar/",
-    email: "gautamchipkar46@gmail.com"
-  }
-};
 
+const DATA = {
+ about:{name:"Gautam N Chipkar",paragraphs:[
+ "I’m a final-year AI & Data Science student at S.G. Balekundri Institute of Technology in Belagavi, graduating in June 2027.",
+ "I build software that helps people find answers in documents and interpret images. I like making model predictions easy to check, whether that means showing the original passage behind an answer or marking objects in a photo."]},
+ experience:profile.experience.map(r=>({...r,type:'Internship',description:r.text})),
+ projects:profile.projects.map(p=>({...p,tags:p.stack,description:p.detail,link:p.repo?'https://github.com/gee-46/'+p.repo:null})),
+ achievements:profile.achievements.map(a=>({...a,badge:a.result,description:a.text,scope:'Recognition',footer:''})),
+ techStack:Object.keys(profile.purposes).map(name=>({name,color:'#8ee0ea'})),
+ certifications:{intro:'Training and credentials',items:profile.badges.map(b=>({...b,name:b.title,note:b.description,link:b.verifyUrl||b.image}))},
+ openSource:{stats:[{label:'Merged contributions',value:'03'}],items:[
+  {title:'CPython · asyncio TCP echo example',repo:'python/cpython',link:'https://github.com/python/cpython/pull/163757'},
+  {title:'Hugging Face Hub · upload documentation',repo:'huggingface/huggingface_hub',link:'https://github.com/huggingface/huggingface_hub/pull/5597'},
+  {title:'OpenClaw · UTF-8 diagnostics',repo:'openclaw/agent-skills',link:'https://github.com/openclaw/agent-skills/pull/462'}]},
+ contact:{github:'https://github.com/gee-46',linkedin:'https://www.linkedin.com/in/gautam-n-chipkar/',email:'gautamchipkar46@gmail.com'}
+};
 /* Locations placed on the map (world units). Order defines discovery list. */
 const LOCATIONS = [
-  { id:"about",         name:"About Me",              sign:"ABOUT ME",              pos:[-16, 12],  color:0xf59e0b, kind:"about" },
-  { id:"experience",    name:"Experience",             sign:"EXPERIENCE",            pos:[16, 30],   color:0x38bdf8, kind:"experience" },
+  { id:"about",         name:"About Me",              sign:"ABOUT ME",              pos:[-9, 10],  color:0xf59e0b, kind:"about" },
+  { id:"experience",    name:"Experience",             sign:"EXPERIENCE",            pos:[10, 19],   color:0x38bdf8, kind:"experience" },
   { id:"techstack",     name:"Tech Stack",             sign:"TECH LAB",              pos:[-18, 50],  color:0xa78bfa, kind:"techstack" },
   { id:"projects",      name:"Projects",               sign:"PROJECT GARAGE",        pos:[18, 68],   color:0x34d399, kind:"projects" },
   { id:"achievements",  name:"Achievements",           sign:"HALL OF ACHIEVEMENT",   pos:[-26, 88],  color:0xfbbf24, kind:"achievements" },
   { id:"certifications",name:"Certifications",         sign:"CERTIFICATION ACADEMY", pos:[26, 88],   color:0xf472b6, kind:"certifications" },
-  { id:"contributions", name:"Contributions",          sign:"CONTRIBUTIONS",         pos:[0, 106],   color:0x60a5fa, kind:"contributions" },
+  { id:"contributions", name:"Contributions",          sign:"CONTRIBUTIONS",         pos:[12, 111],   color:0x60a5fa, kind:"contributions" },
   { id:"contact",       name:"Contact",                sign:"LET'S CONNECT",         pos:[0, 128],   color:0x22d3ee, kind:"contact" }
 ];
 
@@ -665,7 +562,7 @@ function renderPanelBody(kind, plain){
           <div class="entry-org">${esc(p.title)}</div>
           <div class="p-body"><p>${esc(p.description)}</p></div>
           <div class="tag-row">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
-          <a class="entry-link" href="${p.link}" target="_blank" rel="noopener">View on GitHub →</a>
+          ${p.link?'<a class="entry-link" href="'+p.link+'" target="_blank" rel="noopener">GitHub ↗</a>':'<a class="entry-link" href="mailto:gautamchipkar46@gmail.com">Ask about this project</a>'} ${p.demo?'<a class="entry-link" href="'+p.demo+'" target="_blank" rel="noopener">Live demo ↗</a>':''}
         </div>`).join('')}`;
   }
   if (kind === 'achievements'){
@@ -698,14 +595,14 @@ function renderPanelBody(kind, plain){
         <div class="entry">
           <div class="entry-org">${esc(i.title)}</div>
           <div class="entry-meta">${esc(i.repo)}</div>
-          <a class="entry-link" href="${i.link}" target="_blank" rel="noopener">View repository →</a>
+          <a class="entry-link" href="${i.link}" target="_blank" rel="noopener">View pull request ↗</a>
         </div>`).join('')}`;
   }
   if (kind === 'contact'){
     const c = DATA.contact;
     return `<div class="panel-eyebrow">LET'S CONNECT</div><div class="panel-title">Contact</div>
-      <div class="p-body"><p>Open to opportunities, collaborations and interesting conversations about AI, ML and building things that ship.</p></div>
-      <div class="contact-links">
+      <div class="p-body"><p>Hiring for applied AI or backend engineering? Send me a role description or tell me what your team is building.</p></div>
+      <div class="contact-links"><a download="Gautam N Chipkar - Resume.pdf" href="/gautam-n-chipkar-resume.pdf">Download résumé ↓</a>
         <a href="${c.github}" target="_blank" rel="noopener">GitHub <span>${c.github.replace('https://','')}</span></a>
         <a href="${c.linkedin}" target="_blank" rel="noopener">LinkedIn <span>gautam-n-chipkar</span></a>
         <a href="mailto:${c.email}">Email <span>${c.email}</span></a>
@@ -725,6 +622,7 @@ function renderDiscoverList(){
 renderDiscoverList();
 
 function openPanel(kind){
+  el('info-card').scrollTop=0;
   el('panel-content').innerHTML = renderPanelBody(kind,false);
   el('info-panel').style.display = 'flex';
   currentState = AppState.PANEL;
@@ -746,6 +644,7 @@ el('info-panel').addEventListener('click', (e)=>{ if (e.target.id==='info-panel'
 function openMap(){
   currentState = AppState.MAP;
   el('map-overlay').style.display='flex';
+  el('destinations').innerHTML=LOCATIONS.map((loc,i)=>'<button data-trip="'+i+'">'+(discovered.has(loc.id)?'✓ ':'')+loc.name+'</button>').join('')+'<button data-trip="8">Fishing pier</button><button data-trip="9">Village green</button>';
   if (Game) { Game.setInputEnabled(false); Game.drawMap(); }
 }
 function closeMap(){
@@ -754,8 +653,10 @@ function closeMap(){
   if (Game) Game.setInputEnabled(true);
 }
 el('btn-map').addEventListener('click', openMap);
+el('destinations').onclick=e=>{if(e.target.hasAttribute('data-trip'))Game.travel(Number(e.target.dataset.trip))};
 el('map-close').addEventListener('click', closeMap);
 el('btn-map-mobile').addEventListener('click', openMap);
+el('hud').firstElementChild.addEventListener('click',()=>el('hud').classList.toggle('expanded'));
 el('fish-close').addEventListener('click', ()=>{ if (Game) Game.closeFishing(); });
 
 /* Pause menu */
@@ -785,7 +686,7 @@ document.addEventListener('keydown', (e)=>{
     else if (currentState===AppState.FISHING) { if (Game) Game.closeFishing(); }
     else if (currentState===AppState.PLAYING) openPause();
   }
-  if ((e.key==='m' || e.key==='M') && currentState===AppState.PLAYING) openMap();
+  if(!e.repeat && e.key.toLowerCase()==='m'){if(currentState===AppState.PLAYING)openMap();else if(currentState===AppState.MAP)closeMap();}
 });
 
 /* Landing button handlers */
@@ -812,20 +713,21 @@ function startGameFlow(){
   let mi=0;
   const msgTimer = setInterval(()=>{ mi=(mi+1)%msgs.length; el('loading-text').textContent = msgs[mi]; }, 900);
 
-  loadThree(()=>{
+  loadThree(async()=>{
+    try { await loadVillage(); } catch(err) { clearInterval(msgTimer); console.error(err); showFallback(); return; }
     clearInterval(msgTimer);
     el('loading').style.display = 'none';
     el('game-shell').style.display = 'block';
     currentState = AppState.PLAYING;
-    if (!Game){ Game = createGame(); }
-    Game.start();
+    try{if (!Game) Game=createGame();Game.start();}
+    catch(error){console.error(error);showFallback();}
   });
 }
 
 function loadThree(cb){
   if (threeLoaded){ cb(); return; }
   const s = document.createElement('script');
-  s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+  s.src = "/game/vendor/build/three.min.js";
   s.onload = ()=>{ threeLoaded = true; cb(); };
   s.onerror = ()=>{ el('loading-text').textContent = "COULDN'T LOAD 3D ENGINE — SHOWING TEXT VERSION"; setTimeout(showFallback, 1200); };
   document.head.appendChild(s);
@@ -835,9 +737,64 @@ function loadThree(cb){
 /* =========================================================================
    GAME ENGINE — vanilla Three.js r128, no external deps beyond the CDN load.
    ========================================================================= */
-function createGame(){
 
-  const BLOCK = 2;                 // voxel column size
+// The Blender exporter stores one colour and three millimetre coordinates per triangle.
+const kit = new Map();
+async function loadVillage(){
+ const response=await fetch('/game/village.bin');
+ if (!response.ok) throw Error('Could not load the Blender village kit');
+ const data=new DataView(await response.arrayBuffer());
+ let at=0;
+ while(at<data.byteLength){
+   const name=new TextDecoder().decode(new Uint8Array(data.buffer,at,16)).split(String.fromCharCode(0))[0];at+=16;
+   const n=data.getUint32(at,true);at+=4;
+   const positions=new Float32Array(n*9),rgb=new Float32Array(n*9);
+   for(let j=0;j<n;j++){
+     const color=new THREE.Color(data.getUint32(at,true));at+=4;
+     for(let i=0;i<9;i++){
+       positions[j*9+i]=data.getInt16(at,true)/1000;at+=2;
+       rgb[j*9+i]=i%3===0?color.r:i%3===1?color.g:color.b;
+     }
+   }
+   const geo=new THREE.BufferGeometry();
+   geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+   geo.setAttribute('color',new THREE.BufferAttribute(rgb,3));
+   geo.computeVertexNormals();kit.set(name,geo);
+ }
+}
+function createGame(){
+ const timber=new THREE.MeshLambertMaterial({vertexColors:true});
+ // Warm windows, soft occlusion along foundations, fine wood and cloth grain.
+ timber.onBeforeCompile=shader=>{
+   shader.vertexShader='varying vec3 modelPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nmodelPos=position;');
+   shader.fragmentShader='varying vec3 modelPos;\n'+shader.fragmentShader.replace('#include <fog_fragment>',`
+     vec3 cell=floor(modelPos*vec3(27.,42.,27.));
+     float speck=fract(sin(dot(cell,vec3(42.77,1.84,9.9)))*6334.);
+     vec3 bands=floor(modelPos*vec3(3.,46.,3.));
+     float grain=fract(sin(dot(bands,vec3(8.3,65.2,1.9)))*4734.);
+     gl_FragColor.rgb*=.915+.11*speck+.066*grain;
+     if(distance(vColor.rgb,vec3(1.,.757,.322))<.016)gl_FragColor.rgb=vec3(1.,.76,.28);
+     #include <fog_fragment>`);
+ };
+ const obstacles=[],rails=[];
+ function asset(name,x,y,z){
+   const m=new THREE.Mesh(kit.get(name),timber);
+   m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;return m;
+ }
+ function instances(geo,mat,poses,cast=true){
+   if(!poses.length)return;
+   const mesh=new THREE.InstancedMesh(geo,mat,poses.length),o=new THREE.Object3D();
+   poses.forEach(([x,y,z,w=1,h=1,d=1,angle=0,color],i)=>{
+     o.position.set(x,y,z);o.rotation.y=angle;o.scale.set(w,h,d);o.updateMatrix();
+     mesh.setMatrixAt(i,o.matrix);if(color!==undefined)mesh.setColorAt(i,new THREE.Color(color));
+   });
+   mesh.castShadow=cast;mesh.receiveShadow=true;mesh.frustumCulled=false;worldGroup.add(mesh);return mesh;
+ }
+ let seed=476;
+ const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+
+
+  const BLOCK = 1;                 // voxel column size
   const HALF = 100;                // generic scatter radius (stars, sky dome, clamp fallback)
   const WORLD_X_MIN = -96, WORLD_X_MAX = 96;
   const WORLD_Z_MIN = -20, WORLD_Z_MAX = 148;
@@ -866,19 +823,12 @@ function createGame(){
 
   /* ---------- path network (village -> each location, roughly following the brief) ---------- */
   const HUB = [0,0];
-  const PATH_CHAIN = [HUB, ...LOCATIONS.map(l=>l.pos)];
-  // branch: garage -> both achievements & certifications -> contributions
-  const PATH_SEGMENTS = [
-    [HUB, LOCATIONS[0].pos],
-    [LOCATIONS[0].pos, LOCATIONS[1].pos],
-    [LOCATIONS[1].pos, LOCATIONS[2].pos],
-    [LOCATIONS[2].pos, LOCATIONS[3].pos],
-    [LOCATIONS[3].pos, LOCATIONS[4].pos],
-    [LOCATIONS[3].pos, LOCATIONS[5].pos],
-    [LOCATIONS[4].pos, LOCATIONS[6].pos],
-    [LOCATIONS[5].pos, LOCATIONS[6].pos],
-    [LOCATIONS[6].pos, LOCATIONS[7].pos]
-  ];
+
+  const PATH_SEGMENTS=[[[0,-20],[0,82]],[[0,82],[9,92]],[[9,92],[9,102]],[[9,102],[0,119]],[[0,119],[0,125]],[[3,96],[9,96]]];
+  for(let i=0;i<7;i++){
+    const [x,z]=LOCATIONS[i].pos;
+    PATH_SEGMENTS.push([[i===6?7:0,z-6],[x,z-6]],[[x,z-6],[x,z-3]]);
+  }
   function distToSeg(px,pz, seg){
     const [ax,az]=seg[0], [bx,bz]=seg[1];
     const abx=bx-ax, abz=bz-az;
@@ -894,45 +844,41 @@ function createGame(){
   function distToLake(x,z){ return Math.hypot(x-(-8), z-96); } // small lake near achievements branch
 
   /* ---------- terrain height & biome ---------- */
+
   function rawHeight(x,z){
-    const edge = Math.max(Math.abs(x), Math.abs(z-64));
-    let h = fbm(x*0.035, z*0.035, 4) * 6.5;
-    // river winding through the map (sine-based trench)
-    const riverX = Math.sin(z*0.045)*10 + 4;
-    const riverDist = Math.abs(x - riverX);
-    if (riverDist < 4.2) h -= (4.2-riverDist)*1.6;
-    // lake basin
-    const ld = distToLake(x,z);
-    if (ld < 10) h -= (10-ld)*0.9;
-    // mountains toward far edges
-    if (edge > 78) h += (edge-78)*0.9;
-    // flatten village hub
-    const hubDist = Math.hypot(x,z);
-    if (hubDist < 14) h = h*0.15;
-    // flatten + slightly raise paths
-    const pd = distToPathNetwork(x,z);
-    if (pd < 3.2) h = h*0.35 + 0.15;
-    return h;
+    // Quantize the same surface for rendering, walking and all object bases.
+    const edge=Math.max(Math.abs(x),Math.abs(z-64));
+    const noise=fbm(x*.049,z*.049,4);
+    let h=(noise-.44)*5+Math.max(0,edge-76)*(.52+noise*.5);
+    const lake=distToLake(x,z);
+    const river=Math.abs(x-(23+7*Math.sin(z*.08)));
+    const trail=distToPathNetwork(x,z);
+    let weight=Math.min(1,Math.max(0,(trail-3)/6),Math.max(0,(Math.hypot(x,z)-15)/6));
+    for(let {pos:[a,b]} of LOCATIONS)weight=Math.min(weight,Math.max(0,(Math.hypot(x-a,z-b)-7)/4));
+    if(lake<10)return lake<8?-2.7:-.75;
+    if(river<3&&weight>.75)return -2.65;
+    return Math.round(h*weight*4)/4;
   }
-  function terrainHeight(x,z){ return rawHeight(x,z); }
+  function terrainHeight(x,z){
+    const ix=Math.round(x)-WORLD_X_MIN,iz=Math.round(z)-WORLD_Z_MIN;
+    return heightSamples[ix]?.[iz]??rawHeight(Math.round(x),Math.round(z));
+  }
   function biomeAt(x,z,h){
-    if (h < WATER_LEVEL - 0.05) return 'water';
-    const pd = distToPathNetwork(x,z);
-    if (pd < 2.6 && h < 4) return 'path';
-    if (h < WATER_LEVEL + 0.9) return 'sand';
-    if (h > 7.5) return 'stone';
+    if(h<WATER_LEVEL)return 'water';
+    if(distToPathNetwork(x,z)<2.15||Math.hypot(x,z)<5)return 'path';
+    if(distToLake(x,z)<11||Math.abs(x-(23+7*Math.sin(z*.08)))<4)return 'sand';
+    if(h>5)return 'stone';
     return 'grass';
   }
-
   /* ---------- scene basics ---------- */
   const canvas = document.getElementById('game-canvas');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, powerPreference:'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.6,Math.sqrt(2300000/(innerWidth*innerHeight))));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xbcd9f0, 40, 190);
+  scene.fog = new THREE.FogExp2(0xc8e4ef,.0095);
 
   const camera = new THREE.PerspectiveCamera(62, window.innerWidth/window.innerHeight, 0.1, 500);
 
@@ -944,13 +890,24 @@ function createGame(){
   window.addEventListener('resize', resize);
 
   /* ---------- lighting ---------- */
-  const hemi = new THREE.HemisphereLight(0xbfe0ff, 0x3a4a2f, 0.9);
+  const hemi = new THREE.HemisphereLight(0xfff9ee, 0xa9b1d9, 0.9);
   scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xfff2d6, 1.15);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048,2048);
   sun.shadow.camera.left=-90; sun.shadow.camera.right=90; sun.shadow.camera.top=90; sun.shadow.camera.bottom=-90;
   sun.shadow.camera.far = 260;
+  Object.assign(sun.shadow.camera,{left:-34,right:34,bottom:-34,top:34});
+  sun.shadow.bias=-.00019;sun.shadow.normalBias=.026;
+  const skyMat=new THREE.ShaderMaterial({
+    uniforms:{horizon:{value:new THREE.Color()},topSky:{value:new THREE.Color()},lightDir:{value:new THREE.Vector3()},power:{value:1}},
+    side:THREE.BackSide,depthWrite:false,
+    vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(v,1.);}',
+    fragmentShader:'varying vec3 v;uniform vec3 topSky,horizon,lightDir;uniform float power;void main(){vec3 d=normalize(v);float r=distance(d,lightDir);vec3 color=mix(horizon,topSky,1.-exp(-3.2*max(d.y,0.)));color+=vec3(1.,.78,.46)*power*(.42*exp(-r*4.)+.7*exp(-r*15.)+1.-smoothstep(.05,.054,r));gl_FragColor=vec4(color,1.);}'
+  });
+  const skyDome=new THREE.Mesh(new THREE.SphereGeometry(390,36,24),skyMat);
+  skyDome.renderOrder=-2;scene.add(skyDome);
+
   scene.add(sun); scene.add(sun.target);
 
   /* ---------- sky (simple color-lerp dome via scene background handled in updateDayNight) ---------- */
@@ -972,67 +929,53 @@ function createGame(){
   scene.add(stars);
 
   /* ---------- terrain build (instanced boxes per biome, stretched columns) ---------- */
-  const biomeMaterials = {
-    grass: [ new THREE.MeshLambertMaterial({color:0x6fae4a}), new THREE.MeshLambertMaterial({color:0x6fae4a}),
-             new THREE.MeshLambertMaterial({color:0x5f9c3f}), new THREE.MeshLambertMaterial({color:0x6b5236}),
-             new THREE.MeshLambertMaterial({color:0x6b5236}), new THREE.MeshLambertMaterial({color:0x6b5236}) ],
-    sand:  [ new THREE.MeshLambertMaterial({color:0xe4cf8a}), new THREE.MeshLambertMaterial({color:0xe4cf8a}),
-             new THREE.MeshLambertMaterial({color:0xd8bd76}), new THREE.MeshLambertMaterial({color:0xc7ac68}),
-             new THREE.MeshLambertMaterial({color:0xc7ac68}), new THREE.MeshLambertMaterial({color:0xc7ac68}) ],
-    stone: [ new THREE.MeshLambertMaterial({color:0x9a9aa0}), new THREE.MeshLambertMaterial({color:0x9a9aa0}),
-             new THREE.MeshLambertMaterial({color:0x86868c}), new THREE.MeshLambertMaterial({color:0x6d6d72}),
-             new THREE.MeshLambertMaterial({color:0x6d6d72}), new THREE.MeshLambertMaterial({color:0x6d6d72}) ],
-    path:  [ new THREE.MeshLambertMaterial({color:0xcbb98f}), new THREE.MeshLambertMaterial({color:0xcbb98f}),
-             new THREE.MeshLambertMaterial({color:0xb7a67c}), new THREE.MeshLambertMaterial({color:0x8f7c57}),
-             new THREE.MeshLambertMaterial({color:0x8f7c57}), new THREE.MeshLambertMaterial({color:0x8f7c57}) ]
-  };
-  const boxGeo = new THREE.BoxGeometry(BLOCK*0.98, 1, BLOCK*0.98);
-  const heightSamples = []; // cache per-cell height for collision (2D array)
-  const worldGroup = new THREE.Group();
-  scene.add(worldGroup);
 
+  const heightSamples=[],worldGroup=new THREE.Group();scene.add(worldGroup);
+  function grain(){
+    const data=new Uint8Array(32*32*4);
+    for(let i=0;i<data.length;i+=4){
+      const l=205+random()*50;data.set([l,l,l,255],i);
+    }
+    const tex=new THREE.DataTexture(data,32,32,THREE.RGBAFormat);
+    tex.magFilter=THREE.NearestFilter;tex.minFilter=THREE.LinearMipMapLinearFilter;tex.generateMipmaps=true;tex.needsUpdate=true;return tex;
+  }
   function buildTerrain(){
-    const buckets = { grass:[], sand:[], stone:[], path:[] };
-    for(let ix=0; ix<GRID_X; ix++){
-      heightSamples[ix] = [];
-      for(let iz=0; iz<GRID_Z; iz++){
-        const x = WORLD_X_MIN + ix*BLOCK, z = WORLD_Z_MIN + iz*BLOCK;
-        const h = terrainHeight(x,z);
-        heightSamples[ix][iz] = h;
-        if (h < WATER_LEVEL - 0.05){ continue; } // water rendered separately
-        const biome = biomeAt(x,z,h);
-        buckets[biome].push([x,z,h]);
+    const palette={path:[0xd3a264,0xe1af72,0xd5a26a,0xdeb176],grass:[0x88b63c,0x94bd47,0x84b73e,0x9ac453],stone:[0x726e6d,0x848481],sand:[0xdbb573]};
+    const caps=[],soil=[],mountains=[];
+    for(let i=0;i<GRID_X;i++){
+      heightSamples[i]=[];
+      for(let j=0;j<GRID_Z;j++){
+       let x=i+WORLD_X_MIN,z=j+WORLD_Z_MIN,h=rawHeight(x,z);
+       heightSamples[i][j]=h;
+       const b=biomeAt(x,z,h);if(b==='water')continue;
+       const colors=palette[b],c=colors[Math.floor(random()*colors.length)];
+       caps.push([x,h-.134,z,1,.268,1,0,c]);
+       let depth=h+4;
+       soil.push([x,h-.268-depth/2,z,1,depth,1,0,h>4?0x726765:0x956136]);
       }
     }
-    for(const biome in buckets){
-      const arr = buckets[biome];
-      if (!arr.length) continue;
-      const mesh = new THREE.InstancedMesh(boxGeo, biomeMaterials[biome], arr.length);
-      mesh.castShadow = true; mesh.receiveShadow = true;
-      const m = new THREE.Matrix4();
-      for(let i=0;i<arr.length;i++){
-        const [x,z,h] = arr[i];
-        const colHeight = Math.max(1, h - WATER_LEVEL + 3);
-        m.makeScale(1, colHeight, 1);
-        m.setPosition(x, h - colHeight/2, z);
-        mesh.setMatrixAt(i, m);
+    const cube=new THREE.BoxGeometry(),mat=new THREE.MeshLambertMaterial({map:grain()});
+    instances(cube,mat,caps);instances(cube,mat,soil);
+    // Snow line and stratified rock around the valley.
+    for(let i=0;i<65;i++){
+      let a=i*2.4,r=112+random()*42,x=Math.sin(a)*r,z=60+Math.cos(a)*r,n=Math.floor(5+random()*18);
+      for(let j=0;j<n;j++){
+        const w=(n-j)*2.44+3;
+        mountains.push([x+Math.floor(Math.sin(j*.37)*3),3*j,z,w,3.05,w,0,j>n*.76&&n>12?0xe6eef0:j<n*.24?0x52756a:0x6e7989]);
       }
-      mesh.instanceMatrix.needsUpdate = true;
-      worldGroup.add(mesh);
     }
+    instances(cube,mat,mountains,false);
   }
-
-  function sampleTerrainHeight(x,z){
-    return terrainHeight(x,z); // continuous function, cheap enough to call per-frame
-  }
-
   /* ---------- water ---------- */
   let waterMesh;
   function buildWater(){
     const w = WORLD_X_MAX-WORLD_X_MIN, d = WORLD_Z_MAX-WORLD_Z_MIN;
     const geo = new THREE.PlaneGeometry(w, d, 1, 1);
     geo.rotateX(-Math.PI/2);
-    const mat = new THREE.MeshPhongMaterial({ color:0x2f7dc9, transparent:true, opacity:0.78, shininess:80, specular:0x99ccff });
+
+    const mat=new THREE.ShaderMaterial({uniforms:{time:{value:0},day:{value:1}},
+      vertexShader:'varying vec3 p;void main(){vec4 w=modelMatrix*vec4(position,1.);p=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+      fragmentShader:'uniform float time,day;varying vec3 p;void main(){vec3 v=normalize(cameraPosition-p);float wave=sin(p.x*11.+sin(5.*p.z+time)*2.+time*1.8)*cos(21.*p.z+time);vec3 c=mix(vec3(.03,.49,.53),vec3(.64,.9,.97),pow(1.-abs(v.y),3.));gl_FragColor=vec4((c+smoothstep(.82,1.,wave)*.43)*day,1.);}'});
     waterMesh = new THREE.Mesh(geo, mat);
     waterMesh.position.set((WORLD_X_MIN+WORLD_X_MAX)/2, WATER_LEVEL, (WORLD_Z_MIN+WORLD_Z_MAX)/2);
     waterMesh.receiveShadow = true;
@@ -1044,89 +987,49 @@ function createGame(){
     for(const loc of LOCATIONS){ if (Math.hypot(x-loc.pos[0], z-loc.pos[1]) < pad) return true; }
     return false;
   }
-  const trunkMat = new THREE.MeshLambertMaterial({color:0x6b4a2d});
-  const leafMat = new THREE.MeshLambertMaterial({color:0x3f8f3f});
-  const leafMat2 = new THREE.MeshLambertMaterial({color:0x4aa34a});
-  let treeLeafGroups = [];
+
   function buildTrees(){
-    const positions = [];
-    for(let i=0;i<520;i++){
-      const x = WORLD_X_MIN+8 + Math.random()*(WORLD_X_MAX-WORLD_X_MIN-16);
-      const z = WORLD_Z_MIN+6 + Math.random()*(WORLD_Z_MAX-WORLD_Z_MIN-14);
-      const h = terrainHeight(x,z);
-      if (h < WATER_LEVEL+0.6) continue;
-      if (biomeAt(x,z,h) !== 'grass') continue;
-      if (distToPathNetwork(x,z) < 6) continue;
-      if (isNearAnyLocation(x,z,11)) continue;
-      if (Math.hypot(x,z) < 16) continue;
-      positions.push([x,h,z]);
+    const trees=[[],[],[]];
+    function place(x,z,i,k){
+      let h=terrainHeight(x,z);
+      trees[i].push([x,h,z,k,k,k,0]);obstacles.push([x,z,.32*k,.32*k]);
     }
-    const trunkGeo = new THREE.CylinderGeometry(0.28,0.34,2.2,6);
-    const leafGeo = new THREE.ConeGeometry(1.5,3.0,7);
-    const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, positions.length);
-    trunks.castShadow = true;
-    const m = new THREE.Matrix4();
-    positions.forEach((p,i)=>{ m.makeTranslation(p[0], p[1]+1.1, p[2]); trunks.setMatrixAt(i,m); });
-    trunks.instanceMatrix.needsUpdate = true;
-    worldGroup.add(trunks);
-
-    // leaves individually (small count relative to total scene) so they can sway
-    const leafGroup = new THREE.Group();
-    positions.forEach((p,i)=>{
-      const mesh = new THREE.Mesh(leafGeo, i%3===0?leafMat2:leafMat);
-      mesh.position.set(p[0], p[1]+3.0, p[2]);
-      mesh.castShadow = true;
-      mesh.userData.seed = Math.random()*10;
-      leafGroup.add(mesh);
-    });
-    worldGroup.add(leafGroup);
-    treeLeafGroups.push(leafGroup);
+    for(let i=0;i<650;i++){
+      const x=-91+random()*180,z=-16+random()*160,h=terrainHeight(x,z);
+      if(h<-.9||distToPathNetwork(x,z)<5.8||isNearAnyLocation(x,z,9)||LOCATIONS.some(({pos:[a,b]})=>Math.abs(a-x)<5&&z<b&&z>b-20)||Math.hypot(x,z)<15||distToLake(x,z)<13)continue;
+      place(x,z,random()<.14?2:i%2,.68+random()*.94);
+    }
+    for(let [x,z,i,k] of [[-14,-5,2,1.2],[14,-2,0,1.24],[-19,7,0,1.48],[16,10,2,1.39],[5,22,2,1.12],[-7,24,0,1.22]])place(x,z,i,k);
+    trees.forEach((a,i)=>instances(kit.get('tree'+i),timber,a));
   }
-
   function buildFlowersAndFences(){
-    const flowerColors = [0xf472b6,0xfbbf24,0xf87171,0xffffff];
-    const flowerGeo = new THREE.SphereGeometry(0.16,5,5);
-    const groups = flowerColors.map(c=>new THREE.InstancedMesh(flowerGeo, new THREE.MeshLambertMaterial({color:c}), 90));
-    const counts = [0,0,0,0];
-    for(let i=0;i<340;i++){
-      const x=WORLD_X_MIN+8 + Math.random()*(WORLD_X_MAX-WORLD_X_MIN-16), z=WORLD_Z_MIN+6+Math.random()*(WORLD_Z_MAX-WORLD_Z_MIN-14);
-      const h = terrainHeight(x,z);
-      if (h<WATER_LEVEL+0.7 || biomeAt(x,z,h)!=='grass') continue;
-      if (distToPathNetwork(x,z) < 4) continue;
-      const ci = Math.floor(Math.random()*4);
-      if (counts[ci] >= 90) continue;
-      const m = new THREE.Matrix4(); m.makeTranslation(x, h+0.15, z);
-      groups[ci].setMatrixAt(counts[ci], m); counts[ci]++;
-    }
-    groups.forEach((g,i)=>{ g.count = counts[i]; g.instanceMatrix.needsUpdate = true; worldGroup.add(g); });
-
-    // simple fence posts flanking paths near the village
-    const postGeo = new THREE.BoxGeometry(0.18,1.1,0.18);
-    const postMat = new THREE.MeshLambertMaterial({color:0x8a6a45});
-    const posts = [];
-    for(const seg of PATH_SEGMENTS.slice(0,3)){
-      const [ax,az]=seg[0], [bx,bz]=seg[1];
-      const steps = 10;
-      for(let i=0;i<=steps;i++){
-        const t=i/steps, x=ax+(bx-ax)*t, z=az+(bz-az)*t;
-        const dx=(bz-az), dz=-(bx-ax); const len=Math.hypot(dx,dz)||1;
-        const ox=dx/len*3.0, oz=dz/len*3.0;
-        [[x+ox,z+oz],[x-ox,z-oz]].forEach(p=>{
-          const h=terrainHeight(p[0],p[1]);
-          if (h<WATER_LEVEL) return;
-          posts.push([p[0],h,p[1]]);
-        });
+    const details=[],cube=new THREE.BoxGeometry(),mat=new THREE.MeshLambertMaterial();
+    for(let i=0;i<14500;i++){
+      let x=-69+random()*138,z=-18+random()*160,h=terrainHeight(x,z);
+      
+      const b=biomeAt(Math.round(x),Math.round(z),h);
+      if(b==='path'){
+        if(random()<.54)details.push([x,h+.006,z,.08+random()*.21,.017,.11,0,random()<.5?0xac743e:0xfad399]);
+      }else if(b==='grass'){
+        let size=.12+random()*.26;
+        details.push([x,h+size/2,z,.065,size,.07,0,0x578e34]);
+        if(i%4===0)details.push([x,h+size,z,.174,.133,.173,0,[0xffb71b,0xff6937,0xfff6e3,0xed6798][i%7%4]]);
+        else details.push([x+.07,h+.08,z,.073,.165,.066,0,0x70a026]);
       }
     }
-    if (posts.length){
-      const postMesh = new THREE.InstancedMesh(postGeo, postMat, posts.length);
-      const m = new THREE.Matrix4();
-      posts.forEach((p,i)=>{ m.makeTranslation(p[0],p[1]+0.55,p[2]); postMesh.setMatrixAt(i,m); });
-      postMesh.instanceMatrix.needsUpdate = true;
-      worldGroup.add(postMesh);
+    for(const side of [-1,1])for(let [a,b] of [[-14,-4],[8,10],[16,24],[28,40],[48,58],[66,76]]){
+      for(let z=a;z<=b;z+=2){
+        const x=side*2.83;
+        if(z<b)rails.push([x,z+1]);
+        details.push([x,.55,z,.17,1.1,.17,0,0x734326],[x,1.1,z,.207,.08,.207,0,0xb47940]);
+        if(z<b)for(let y of [.42,.86])details.push([x,y,z+1,.11,.116,2,0,0xa05c29]);
+      }
+    }
+    instances(cube,mat,details);
+    for(let x of [-3.06,3.06])for(let z of [-4,8,24,40,58,76]){
+      worldGroup.add(asset('lamp',x,0,z));obstacles.push([x,z,.18,.18]);
     }
   }
-
   /* ---------- clouds ---------- */
   let clouds = [];
   function buildClouds(){
@@ -1135,9 +1038,9 @@ function createGame(){
       const g = new THREE.Group();
       const puffs = 3+Math.floor(Math.random()*3);
       for(let j=0;j<puffs;j++){
-        const geo = new THREE.SphereGeometry(2.2+Math.random()*1.6, 7, 6);
+        const geo = new THREE.BoxGeometry(7+random()*5,1+random()*2,6+random()*5);
         const mesh = new THREE.Mesh(geo, cloudMat);
-        mesh.position.set(j*2.4 - puffs, Math.random()*0.6, Math.random()*1.5);
+        mesh.position.set(j*5.4 - puffs, Math.random()*0.6, Math.random()*1.5);
         g.add(mesh);
       }
       g.position.set(WORLD_X_MIN + Math.random()*(WORLD_X_MAX-WORLD_X_MIN), 34+Math.random()*10, WORLD_Z_MIN + Math.random()*(WORLD_Z_MAX-WORLD_Z_MIN));
@@ -1221,7 +1124,7 @@ function createGame(){
     about: "Where the story begins",
     experience: "Internships & real-world work",
     techstack: "Tools & technologies",
-    projects: "Shipped builds & experiments",
+    projects: "Explore my projects",
     achievements: "Hackathon wins & recognitions",
     certifications: "Credentials on record",
     contributions: "Open source work",
@@ -1253,10 +1156,10 @@ function createGame(){
       ctx.fillStyle = '#171320'; ctx.fillRect(0,0,w,h);
       ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth=4; ctx.strokeRect(6,6,w-12,h-12);
       ctx.fillStyle = '#f5f5f8'; ctx.font = 'bold 44px "Space Grotesk", sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillText(text, w/2, 78);
+      ctx.fillText(text, w/2, 78,w-30);
       if (tagline){
         ctx.fillStyle = '#a9a9b4'; ctx.font = '26px "Inter", sans-serif';
-        ctx.fillText(tagline, w/2, 130);
+        ctx.fillText(tagline, w/2, 130,w-26);
       }
     }, 512, 176, 3.6, 1.24);
     board.position.set(x, groundY+2.05, z);
@@ -1276,150 +1179,34 @@ function createGame(){
     });
   }
 
-  function buildAboutHouse(loc){
-    const [lx,lz] = loc.pos; const gy = terrainHeight(lx,lz);
-    const g = new THREE.Group();
-    g.add(box(6,3,5.5,0xd8c7a0, lx,gy+1.5,lz));
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(4.6,2.4,4), new THREE.MeshLambertMaterial({color:0x9c4b3a}));
-    roof.rotation.y = Math.PI/4; roof.position.set(lx,gy+4.4,lz); roof.castShadow=true;
-    g.add(roof);
-    g.add(box(0.4,2.6,0.4,0x6b4a2d, lx,gy+1.3,lz-3.2));
-    g.add(box(1.2,0.15,1.6,0x8a6a45, lx, gy+0.08, lz+3.4));
-    const win = new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshBasicMaterial({color:0xffe9a8}));
-    win.position.set(lx+3.01, gy+1.7, lz); win.rotation.y = Math.PI/2; g.add(win);
-    worldGroup.add(g);
-    makeSign(loc.sign, lx, gy, lz+4.6, 0, gy, LOCATION_TAGLINES[loc.kind]);
-    registerInteractable(loc, [0, 1.2, 3.6], 'View About Me');
-  }
-
-  function buildExperienceWorkshop(loc){
-    const [lx,lz] = loc.pos; const gy = terrainHeight(lx,lz);
-    const g = new THREE.Group();
-    g.add(box(9,3.4,7,0x8a94a3, lx,gy+1.7,lz));
-    g.add(box(9.4,0.4,7.4,0x5c6270, lx,gy+3.5,lz));
-    DATA.experience.forEach((e,i)=>{
-      const ox = (i-1.5)*2.1;
-      g.add(box(1.5,1.0,0.9, e.current?0x34d399:0x9aa0ad, lx+ox, gy+0.5, lz+4.2));
-    });
-    worldGroup.add(g);
-    makeSign(loc.sign, lx, gy, lz-4.6, 0, gy, LOCATION_TAGLINES[loc.kind]);
-    registerInteractable(loc, [0,1.2,4.5], 'Review Experience');
-  }
-
-  function buildTechLab(loc){
-    const [lx,lz] = loc.pos; const gy = terrainHeight(lx,lz);
-    const g = new THREE.Group();
-    g.add(box(8,3.2,8,0x22314a, lx,gy+1.6,lz));
-    g.add(new THREE.Mesh(new THREE.SphereGeometry(3.2,10,8,0,Math.PI*2,0,Math.PI/2), new THREE.MeshLambertMaterial({color:0x3a4f75, transparent:true, opacity:0.85})).translateX(lx).translateY(gy+3.2).translateZ(lz));
-    DATA.techStack.slice(0,8).forEach((t,i)=>{
-      const angle = (i/8)*Math.PI*2;
-      const px = lx+Math.cos(angle)*2.6, pz = lz+Math.sin(angle)*2.6;
-      const pedestal = box(0.6,0.9,0.6,0x384158, px, gy+0.45, pz);
-      g.add(pedestal);
-      const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.35), new THREE.MeshStandardMaterial({color:t.color, emissive:t.color, emissiveIntensity:0.4}));
-      orb.position.set(px, gy+1.1, pz);
-      orb.userData.spin = true;
-      g.add(orb);
-    });
-    worldGroup.add(g);
-    makeSign(loc.sign, lx, gy, lz-5, 0, gy, LOCATION_TAGLINES[loc.kind]);
-    registerInteractable(loc, [0,1.2,4.5], 'Inspect Tech Stack');
-  }
-
-  function buildProjectGarage(loc){
-    const [lx,lz] = loc.pos; const gy = terrainHeight(lx,lz);
-    const g = new THREE.Group();
-    g.add(box(11,3.6,8,0xb0714a, lx,gy+1.8,lz));
-    g.add(box(11.4,0.3,8.4,0x7a4c30, lx,gy+3.65,lz));
-    DATA.projects.forEach((p,i)=>{
-      const ox = (i-1.5)*2.6;
-      g.add(box(1.8,1.3,1.6, 0x4b5563, lx+ox, gy+0.65, lz+4.6));
-      const light = new THREE.Mesh(new THREE.SphereGeometry(0.16), new THREE.MeshStandardMaterial({color:0x34d399, emissive:0x34d399, emissiveIntensity:0.6}));
-      light.position.set(lx+ox, gy+1.5, lz+4.6);
-      g.add(light);
-    });
-    worldGroup.add(g);
-    makeSign(loc.sign, lx, gy, lz-4.4, 0, gy, LOCATION_TAGLINES[loc.kind]);
-    registerInteractable(loc, [0,1.2,5.6], 'Browse Projects');
-  }
-
-  function buildAchievementsHall(loc){
-    const [lx,lz] = loc.pos; const gy = terrainHeight(lx,lz);
-    const g = new THREE.Group();
-    for(let i=0;i<10;i++){
-      const a=(i/10)*Math.PI*2;
-      g.add(box(0.6, 2.2+((i%3)*0.4), 0.6, 0xd9d2c2, lx+Math.cos(a)*6, gy+1.1+((i%3)*0.2), lz+Math.sin(a)*6));
-    }
-    DATA.achievements.forEach((a,i)=>{
-      const ox=(i-1.5)*2.4;
-      g.add(box(1,1.4,1, 0xfbbf24, lx+ox, gy+0.7, lz));
-      const trophy = new THREE.Mesh(new THREE.ConeGeometry(0.4,0.7,8), new THREE.MeshStandardMaterial({color:0xfff2c9, emissive:0xffcf5c, emissiveIntensity:0.35}));
-      trophy.position.set(lx+ox, gy+1.75, lz);
-      g.add(trophy);
-      registerInteractable(loc, [ox, 1.0, 0], 'View Achievement', { trophyIndex: i });
-    });
-    worldGroup.add(g);
-    makeSign(loc.sign, lx, gy, lz-7.4, 0, gy, LOCATION_TAGLINES[loc.kind]);
-  }
-
-  function buildCertificationAcademy(loc){
-    const [lx,lz] = loc.pos; const gy = terrainHeight(lx,lz);
-    const g = new THREE.Group();
-    g.add(box(7,3.2,7,0xe7c9d8, lx,gy+1.6,lz));
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(5.2,2,8), new THREE.MeshLambertMaterial({color:0x8b5f74}));
-    roof.position.set(lx,gy+4.2,lz); g.add(roof);
-    for(let i=0;i<3;i++){
-      const frame = box(1.0,1.3,0.15, 0xf472b6, lx+(i-1)*2, gy+1.6, lz+3.55);
-      g.add(frame);
-    }
-    worldGroup.add(g);
-    makeSign(loc.sign, lx, gy, lz-4.4, 0, gy, LOCATION_TAGLINES[loc.kind]);
-    registerInteractable(loc, [0,1.2,4.2], 'View Certifications');
-  }
-
-  function buildContributionsWorkshop(loc){
-    const [lx,lz] = loc.pos; const gy = terrainHeight(lx,lz);
-    const g = new THREE.Group();
-    g.add(box(9,3,7,0x5b6472, lx,gy+1.5,lz));
-    g.add(box(9.4,0.3,7.4,0x3d434d, lx,gy+3.05,lz));
-    DATA.openSource.items.forEach((it,i)=>{
-      const ox=(i-1.5)*2.1;
-      const board = box(1.4,1.0,0.14, 0x60a5fa, lx+ox, gy+1.4, lz+3.55);
-      g.add(board);
-    });
-    worldGroup.add(g);
-    makeSign(loc.sign, lx, gy, lz-4.4, 0, gy, LOCATION_TAGLINES[loc.kind]);
-    registerInteractable(loc, [0,1.2,4.2], 'View Contributions');
-  }
-
-  function buildContactTower(loc){
-    const [lx,lz] = loc.pos; const gy = terrainHeight(lx,lz);
-    const g = new THREE.Group();
-    g.add(box(2.6,10,2.6,0xd8d8de, lx,gy+5,lz));
-    const lamp = new THREE.Mesh(new THREE.SphereGeometry(1.1,10,10), new THREE.MeshStandardMaterial({color:0xfff2c0, emissive:0xffe08a, emissiveIntensity:0.7}));
-    lamp.position.set(lx,gy+10.6,lz); g.add(lamp);
-    const light = new THREE.PointLight(0xffe08a, 1.2, 40);
-    light.position.set(lx,gy+10.6,lz); g.add(light);
-    worldGroup.add(g);
-    makeSign(loc.sign, lx, gy, lz-3, 0, gy, LOCATION_TAGLINES[loc.kind]);
-    registerInteractable(loc, [0,1.2,2.6], "Let's Connect");
-  }
-
-  const buildingBuilders = {
-    about: buildAboutHouse, experience: buildExperienceWorkshop, techstack: buildTechLab,
-    projects: buildProjectGarage, achievements: buildAchievementsHall, certifications: buildCertificationAcademy,
-    contributions: buildContributionsWorkshop, contact: buildContactTower
-  };
 
   function buildAllLocations(){
-    LOCATIONS.forEach(loc=>{
-      buildingBuilders[loc.kind](loc);
+    LOCATIONS.forEach((loc,i)=>{
+      const [x,z]=loc.pos;
+      let g=asset('house'+[0,1,2,0,3,1,2,3][i],x,0,z);
+      worldGroup.add(g);obstacles.push([x,z,4.15,3.63]);
+      // Door plaques are flush with the lintel, keeping paths walkable.
+      let plaque=makeReadablePlane((ctx,w,h)=>{
+        ctx.fillStyle='#41251b';ctx.fillRect(0,0,w,h);
+        ctx.strokeStyle='#e8aa52';ctx.lineWidth=6;ctx.strokeRect(6,6,w-12,h-12);
+        ctx.fillStyle='#fff6cd';ctx.font='bold 60px Inter, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(loc.sign,w/2,h/2,w-36);
+      },640,110,3.55,.61);
+      plaque.position.set(x,2.898,z-3.716);worldGroup.add(plaque);
+      if(i!==4)registerInteractable(loc,[0,1,-4.25],'Explore '+loc.name);
+      else DATA.achievements.forEach((a,j)=>{
+        const dx=(j-(DATA.achievements.length-1)/2)*1.61;
+        const stand=new THREE.Group();stand.position.set(x+dx,0,z-5.2);
+        stand.add(box(.68,.82,.68,0x884a29,0,.41,0),box(.79,.09,.79,0xefa139,0,.85,0),box(.16,.36,.16,0xffbc29,0,1,0),box(.41,.32,.39,0xffd14a,0,1.3,0));
+        for(let side of [-1,1])stand.add(box(.106,.211,.17,0xffb62e,side*.25,1.29,0));
+        worldGroup.add(stand);
+        registerInteractable(loc,[dx,1,-5.2],'Trophy '+(j+1)+' · '+a.title,{trophyIndex:j});
+      });
+      if(i===7){
+        const tower=asset('house1',x,5,z);tower.scale.set(.58,1.17,.58);worldGroup.add(tower);
+        worldGroup.add(box(.09,3,.09,0x5b301e,x,16,z),box(1.38,.8,.113,0xd53526,x+.7,17,z));
+      }
     });
   }
-
-  /* =====================================================================
-     QUEST SYSTEM — ties together achievements trophies, fishing and NPCs
-     ===================================================================== */
   const QUEST_TARGETS = { trophies: DATA.achievements.length, fish: 3, npcs: 4 };
   const QUEST_STATE = { trophies: new Set(), fishCaught: 0, npcsTalked: new Set() };
   const questFlags = { tour:false, trophy:false, angler:false, friend:false, grand:false };
@@ -1500,22 +1287,23 @@ function createGame(){
     const ux = dirX/dlen, uz = dirZ/dlen;
     for(let i=0;i<6;i++){
       const px = fx+ux*i*1.1, pz = fz+uz*i*1.1;
-      g.add(box(1.3,0.16,1.0,0x8a6a45, px, gy+0.06, pz));
+      g.add(box(1.09,0.16,2.2,0x8a6a45, px, gy+0.06, pz));
     }
     const rod = box(0.08,2.0,0.08,0x5a4530, fx+ux*5, gy+1.0, fz+uz*5);
     rod.rotation.z = 0.4;
     g.add(rod);
     worldGroup.add(g);
-    makeSign('FISHING SPOT', fx, gy, fz-2.4, 0, gy, "A quiet detour — good luck out there");
+    makeSign('FISHING SPOT', fx, gy, fz-2.4, Math.PI/2, gy, "A quiet detour");
     interactables.push({ id:'fishing', kind:'fishing', pos:[fx,gy+1.2,fz], radius:5.5, label:'Go Fishing 🎣' });
   }
 
   let fishRoundsWon = 0, fishAnimHandle = null, fishMarkerPos = 0, fishMarkerDir = 1, fishSpeed = 0.9, fishZone = {start:40,end:60}, fishAwaitingPress = false;
+  let castTimer = null;
   function openFishing(){
     currentState = AppState.FISHING;
-    inputEnabled = false;
+    Game.setInputEnabled(false);
     document.exitPointerLock && document.exitPointerLock();
-    fishRoundsWon = 0;
+    fishAwaitingPress=false;fishRoundsWon = 0;
     updateFishPips();
     el('fish-status').textContent = 'Cast your line to begin.';
     el('fish-action').textContent = 'CAST LINE';
@@ -1525,6 +1313,9 @@ function createGame(){
     el('fishing-panel').style.display = 'flex';
   }
   function closeFishingInternal(){
+    clearTimeout(castTimer);
+    castTimer = null;
+    fishAwaitingPress = false;
     stopFishMarker();
     el('fishing-panel').style.display = 'none';
     currentState = AppState.PLAYING;
@@ -1537,13 +1328,17 @@ function createGame(){
   }
   function stopFishMarker(){ if (fishAnimHandle) cancelAnimationFrame(fishAnimHandle); fishAnimHandle = null; }
   function startFishRound(){
+    if (castTimer !== null || currentState !== AppState.FISHING) return;
     el('fish-status').textContent = 'Casting…';
     el('fish-action').disabled = true;
-    setTimeout(()=>{
+    castTimer = setTimeout(()=>{
+      castTimer = null;
       if (currentState !== AppState.FISHING) return;
       el('fish-status').textContent = 'Something\'s biting! Press SPACE (or tap REEL) when the marker is in the green!';
       el('fish-action').textContent = 'REEL!';
       el('fish-action').disabled = false;
+      fishMarkerPos = 0; fishMarkerDir = 1;
+      el('fish-marker').style.left = '0%';
       el('fish-marker').style.display = 'block';
       el('fish-zone').style.display = 'block';
       const zoneW = Math.max(14, 26 - fishRoundsWon*4);
@@ -1551,7 +1346,6 @@ function createGame(){
       fishZone = { start: zoneStart, end: zoneStart+zoneW };
       el('fish-zone').style.left = fishZone.start+'%';
       el('fish-zone').style.width = zoneW+'%';
-      fishMarkerPos = 0; fishMarkerDir = 1;
       fishSpeed = 55 + fishRoundsWon*18;
       fishAwaitingPress = true;
       let last = performance.now();
@@ -1601,7 +1395,7 @@ function createGame(){
     if (fishAwaitingPress){ attemptReel(); } else { startFishRound(); }
   });
   document.addEventListener('keydown', (e)=>{
-    if (currentState===AppState.FISHING && e.key===' '){ e.preventDefault(); if (fishAwaitingPress) attemptReel(); else startFishRound(); }
+    if (!e.repeat && currentState===AppState.FISHING && e.key===' '){ e.preventDefault(); if (fishAwaitingPress) attemptReel(); else startFishRound(); }
   });
 
   /* =====================================================================
@@ -1610,24 +1404,26 @@ function createGame(){
   const NPC_DEFS = [
     { id:'npc-farmer', name:'Old Farmer Bose', home:[8,-4], shirt:0x84cc16, hat:0xca8a04,
       lines:["Lovely weather for tending the fields, isn't it?","The crops are looking good this season.","Mind the well — I hear it grants wishes. Probably not, though."] },
-    { id:'npc-scout',  name:'River Scout Meera', home:[-9,3], shirt:0x0ea5e9, hat:0x0c4a6e,
-      lines:["The lake's fish are feisty today — good luck out there.","I saw fireflies by the water last night. Worth staying till dusk.","Follow the path north if you want to see everything he's built."] },
-    { id:'npc-wanderer', name:'Wandering Rehan', home:[2,-9], shirt:0xf97316, hat:0x7c2d12,
-      lines:["Careful near the mountains at night — the wind howls like an old story.","I've walked this whole map twice. Still finding details.","Have you tried the signpost by the well? Points everywhere."] },
-    { id:'npc-kid', name:'Little Ishaan', home:[-3,-3], shirt:0xec4899, hat:0xffffff,
+    { id:'npc-scout',  name:'River Scout Meera', home:[-5.2,-5.7], shirt:0x0ea5e9, hat:0x0c4a6e,
+      lines:["The lake's fish are feisty today — good luck out there.","I saw fireflies by the water last night. Worth staying till dusk.","Follow the path north to explore the village."] },
+    { id:'npc-wanderer', name:'Wandering Rehan', home:[4.7,7.5], shirt:0xf97316, hat:0x7c2d12,
+      lines:["Careful near the mountains at night — the wind howls like an old story.","I've walked this whole map twice. Still finding details.","Open the map to travel directly to the fishing pier."] },
+    { id:'npc-kid', name:'Little Ishaan', home:[-5,0], shirt:0xec4899, hat:0xffffff,
       lines:["Gautam built all of this himself, you know. Impressive, right?","Bet you can't find all the fireflies at night!","Race you to the Tech Lab! ...okay maybe not, I'm tired."] }
   ];
   let npcs = [];
   function buildVillager(def){
     const g = new THREE.Group();
-    const skin=0xf1c27d;
-    g.add(box(0.55,0.75,0.34, def.shirt, 0,1.1,0));
-    g.add(box(0.46,0.46,0.46, skin, 0,1.75,0));
-    g.add(box(0.5,0.14,0.5, def.hat, 0,2.02,0));
-    g.add(box(0.18,0.65,0.18, def.shirt, -0.38,1.15,0));
-    g.add(box(0.18,0.65,0.18, def.shirt, 0.38,1.15,0));
-    g.add(box(0.22,0.65,0.22, 0x2c2c34, -0.15,0.4,0));
-    g.add(box(0.22,0.65,0.22, 0x2c2c34, 0.15,0.4,0));
+
+    const hat=box(.547,.126,.537,def.hat,0,1.96,0);
+    g.add(asset('body',0,0,0),hat,box(.59,.065,.591,def.hat,0,1.904,0));
+    for(let side of [-1,1]){
+      g.add(asset('leg',side*.127,.81,0));
+      const arm=asset('arm',side*.354,1.39,0);
+      arm.material=new THREE.MeshLambertMaterial({color:def.shirt});
+      g.add(arm);
+    }
+    if(def.id==='npc-kid')g.scale.setScalar(.74);
     const gy = terrainHeight(def.home[0], def.home[1]);
     g.position.set(def.home[0], gy, def.home[1]);
     scene.add(g);
@@ -1638,7 +1434,8 @@ function createGame(){
   }
   function pickNewNpcTarget(npc){
     const [hx,hz] = npc.def.home;
-    npc.target = [hx + (Math.random()-0.5)*7, hz + (Math.random()-0.5)*7];
+    const x=hx+(Math.random()-.5)*4,z=hz+(Math.random()-.5)*4;
+    if(canStand(x,z))npc.target=[x,z];
     npc.waitTimer = 2 + Math.random()*3;
   }
   function updateNPCs(t, dt){
@@ -1646,6 +1443,9 @@ function createGame(){
       const pos = npc.group.position;
       const dx = npc.target[0]-pos.x, dz = npc.target[1]-pos.z;
       const dist = Math.hypot(dx,dz);
+      const motion=dist>.3?Math.sin(t*7)*.32:0;
+      npc.group.children[3].rotation.x=npc.group.children[6].rotation.x=motion;
+      npc.group.children[4].rotation.x=npc.group.children[5].rotation.x=-motion;
       if (dist > 0.3){
         const spd = 1.1;
         pos.x += (dx/dist)*spd*dt;
@@ -1676,113 +1476,76 @@ function createGame(){
   }
 
   /* ---------- village hub decoration ---------- */
+
   function buildVillageHub(){
-    const gy = terrainHeight(0,0);
-    const well = new THREE.Group();
-    well.add(box(2.4,1,2.4,0x8b8b90,0,gy+0.5,0));
-    for(let i=0;i<4;i++){
-      const a=(i/4)*Math.PI*2;
-      well.add(box(0.2,1.6,0.2,0x6b4a2d, Math.cos(a)*1.1, gy+0.8+0.8, Math.sin(a)*1.1));
+    worldGroup.add(asset('well',5.35,0,2));
+    obstacles.push([5.35,2,1.35,1.35]);
+    const smoke=new THREE.Group();
+    for(let i=0;i<6;i++){
+      const puff=new THREE.Mesh(new THREE.BoxGeometry(.44,.44,.44),new THREE.MeshLambertMaterial({transparent:true,opacity:.45,color:0xffe4c5,depthWrite:false}));
+      puff.userData.smoke=i;smoke.add(puff);
     }
-    worldGroup.add(well);
-
-    const plazaH = 0.34;
-    const base = gy + plazaH;
-    const plaza = new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.5,plazaH,20), new THREE.MeshLambertMaterial({color:0xb7a67c}));
-    plaza.position.set(4, gy + plazaH/2, 4);
-    plaza.receiveShadow = true;
-    const postGroup = new THREE.Group();
-    postGroup.add(plaza);
-    postGroup.add(box(0.22,4.6,0.22,0x5a4530, 4, base+2.3, 4));
-
-    LOCATIONS.forEach((loc,i)=>{
-      const angle = Math.atan2(loc.pos[0]-4, loc.pos[1]-4);
-      const plaque = makeReadablePlane((ctx,w,h)=>{
-        ctx.fillStyle = '#20140c'; ctx.fillRect(0,0,w,h);
-        ctx.strokeStyle='rgba(255,255,255,0.25)'; ctx.lineWidth=3; ctx.strokeRect(2,2,w-4,h-4);
-        ctx.fillStyle='#f0e6d6'; ctx.font='bold 24px "Space Grotesk", sans-serif'; ctx.textAlign='left'; ctx.textBaseline='middle';
-        ctx.fillText('→ '+loc.name, 16, h/2);
-      }, 320, 70, 1.7, 0.38);
-      plaque.position.set(4, base+4.0 - i*0.55, 4);
-      plaque.rotation.y = angle;
-      plaque.rotation.z = -0.08;
-      postGroup.add(plaque);
-    });
-
-    const lantern = new THREE.Mesh(new THREE.OctahedronGeometry(0.32,0), new THREE.MeshStandardMaterial({color:0xffe9a8, emissive:0xffb545, emissiveIntensity:0.9}));
-    lantern.position.set(4, base+4.9, 4);
-    postGroup.add(lantern);
-    const lanternLight = new THREE.PointLight(0xffc06b, 1.4, 26);
-    lanternLight.position.set(4, base+4.9, 4);
-    postGroup.add(lanternLight);
-
-    const vane = new THREE.Group();
-    vane.add(box(1.1,0.06,0.06,0xd8c7a0, 0,0,0));
-    vane.add(box(0.06,0.06,0.5,0xd8c7a0, 0.45,0,0));
-    vane.position.set(4, base+5.25, 4);
-    vane.userData.spin = true; vane.userData.spinSpeed = 0.35;
-    postGroup.add(vane);
-
-    const glowRing = new THREE.Mesh(new THREE.RingGeometry(1.4,2.0,32), new THREE.MeshBasicMaterial({color:0xffcf7a, transparent:true, opacity:0.35, side:THREE.DoubleSide}));
-    glowRing.rotation.x = -Math.PI/2;
-    glowRing.position.set(4, base+0.02, 4);
-    glowRing.userData.pulse = true; glowRing.userData.pulseSeed = Math.random()*10; glowRing.userData.baseOpacity = 0.32;
-    postGroup.add(glowRing);
-
-    worldGroup.add(postGroup);
+    smoke.position.set(-6.36,6.91,11);worldGroup.add(smoke);
   }
-
-  /* ---------- player (simple blocky voxel character) ---------- */
-  const player = new THREE.Group();
-  const skin = 0xf1c27d, shirt = 0x38bdf8, pants = 0x2c2c34;
-  const pBody = box(0.62,0.8,0.36, shirt, 0,1.15,0); pBody.castShadow=true;
-  const pHead = box(0.5,0.5,0.5, skin, 0,1.85,0); pHead.castShadow=true;
-  const pArmL = box(0.2,0.7,0.2, shirt, -0.42,1.2,0); pArmL.castShadow=true;
-  const pArmR = box(0.2,0.7,0.2, shirt, 0.42,1.2,0); pArmR.castShadow=true;
-  const pLegL = box(0.24,0.7,0.24, pants, -0.17,0.45,0); pLegL.castShadow=true;
-  const pLegR = box(0.24,0.7,0.24, pants, 0.17,0.45,0); pLegR.castShadow=true;
-  player.add(pBody,pHead,pArmL,pArmR,pLegL,pLegR);
-  scene.add(player);
-
+  const shade=new THREE.Mesh(new THREE.PlaneGeometry(1.54,1.02),new THREE.ShaderMaterial({
+    transparent:true,depthWrite:false,
+    vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying vec2 v;void main(){gl_FragColor=vec4(.15,.05,.015,.53*(1.-smoothstep(.05,.5,length(v-.5))));}'}));
+  shade.rotation.x=-Math.PI/2;scene.add(shade);
+  const player=new THREE.Group();
+  const pArmL=asset('arm',-.354,1.39,0),pArmR=asset('arm',.354,1.39,0);
+  const pLegL=asset('leg',-.127,.81,0),pLegR=asset('leg',.127,.81,0);
+  player.add(asset('body',0,0,0),pArmL,pArmR,pLegL,pLegR);scene.add(player);
+  function canStand(x,z,margin=.32){
+    return !obstacles.some(([a,b,w,d])=>Math.abs(a-x)<w+margin&&Math.abs(b-z)<d+margin);
+  }
+  function floorAt(x,z){
+    if(z>=94.9&&z<=97.1&&x>=-3.05&&x<=3.545)return .14;
+    return Math.max(WATER_LEVEL-1.02,terrainHeight(x,z));
+  }
   const playerState = {
-    x:0, z:6, y:0, vy:0, onGround:true, heading:0, speed:0, running:false
+    x:0, z:-10, y:0, vy:0, onGround:true, heading:0, speed:0, running:false
   };
 
   /* ---------- camera orbit control ---------- */
-  const camState = { theta: Math.PI, phi: 0.55, dist: 7.5 };
+  const camState = { theta: Math.PI, phi: 0.175, dist: 6.3 };
   let inputEnabled = true;
-  let pointerLocked = false;
 
-  canvas.addEventListener('click', ()=>{
-    if (!isTouch && inputEnabled && currentState===AppState.PLAYING) canvas.requestPointerLock && canvas.requestPointerLock();
+  let drag=null;
+  canvas.addEventListener('pointerdown',e=>{
+    if(!inputEnabled||isTouch)return;
+    canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];
   });
-  document.addEventListener('pointerlockchange', ()=>{ pointerLocked = document.pointerLockElement === canvas; });
-  document.addEventListener('mousemove', (e)=>{
-    if (!pointerLocked || !inputEnabled) return;
-    camState.theta -= e.movementX * 0.0028;
-    camState.phi = Math.max(0.18, Math.min(1.35, camState.phi - e.movementY*0.0022));
+  canvas.addEventListener('pointermove',e=>{
+    if(!inputEnabled||!drag)return;
+    camState.theta-=(e.clientX-drag[0])*.005;
+    camState.phi=Math.max(-.1,Math.min(1.2,camState.phi+(e.clientY-drag[1])*.004));
+    drag=[e.clientX,e.clientY];
   });
-
+  canvas.addEventListener('lostpointercapture',()=>drag=null);
+  canvas.addEventListener('wheel',e=>{camState.dist=Math.max(3.8,Math.min(10,camState.dist+e.deltaY*.004))});
   /* keyboard */
   const keys = {};
   const GAME_KEYS = ['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '];
   document.addEventListener('keydown', (e)=>{
     const k = e.key.toLowerCase();
+    if(currentState!==AppState.PLAYING||!inputEnabled||e.repeat)return;
     keys[k] = true;
     if (currentState===AppState.PLAYING && GAME_KEYS.includes(k)) e.preventDefault();
     if (k==='e' && inputEnabled && currentState===AppState.PLAYING){ tryInteract(); }
   });
-  document.addEventListener('keyup', (e)=>{ keys[e.key.toLowerCase()] = false; });
+  document.addEventListener('keyup', (e)=>{ if(e.key!==' ')keys[e.key.toLowerCase()] = false; });
 
   /* mobile joystick */
   let joyVec = {x:0,y:0};
+  addEventListener('blur',()=>{Object.keys(keys).forEach(k=>keys[k]=false);joyVec={x:0,y:0};drag=null;});
   (function setupJoystick(){
     const zone = el('joystick-zone'), knob = el('joystick-knob');
     let active=false, startX=0, startY=0;
     function pos(t){ return {x:t.clientX, y:t.clientY}; }
-    zone.addEventListener('touchstart', (e)=>{ active=true; const p=pos(e.touches[0]); startX=p.x; startY=p.y; }, {passive:true});
+    zone.addEventListener('touchstart', (e)=>{ active=true; const p=pos(e.targetTouches[0]); startX=p.x; startY=p.y; }, {passive:true});
     zone.addEventListener('touchmove', (e)=>{
-      if(!active) return; const p=pos(e.touches[0]);
+      if(!active) return; const p=pos(e.targetTouches[0]);
       let dx=p.x-startX, dy=p.y-startY; const max=44;
       const len=Math.hypot(dx,dy); if(len>max){ dx=dx/len*max; dy=dy/len*max; }
       knob.style.left = (41+dx)+'px'; knob.style.top = (41+dy)+'px';
@@ -1793,12 +1556,12 @@ function createGame(){
 
     const look = el('look-zone');
     let lastX=0,lastY=0,looking=false;
-    look.addEventListener('touchstart',(e)=>{ looking=true; lastX=e.touches[0].clientX; lastY=e.touches[0].clientY; }, {passive:true});
+    look.addEventListener('touchstart',(e)=>{ looking=true; lastX=e.targetTouches[0].clientX; lastY=e.targetTouches[0].clientY; }, {passive:true});
     look.addEventListener('touchmove',(e)=>{
-      if(!looking) return; const t=e.touches[0];
+      if(!looking) return; const t=e.targetTouches[0];
       const dx=t.clientX-lastX, dy=t.clientY-lastY; lastX=t.clientX; lastY=t.clientY;
       camState.theta -= dx*0.005;
-      camState.phi = Math.max(0.18, Math.min(1.35, camState.phi - dy*0.004));
+      camState.phi = Math.max(-.1, Math.min(1.2, camState.phi + dy*0.004));
     }, {passive:true});
     look.addEventListener('touchend', ()=>looking=false);
 
@@ -1818,7 +1581,7 @@ function createGame(){
     }
     for(const npc of npcs){
       const d = Math.hypot(playerState.x-npc.group.position.x, playerState.z-npc.group.position.z);
-      if (d < 3.4 && d < bestD){ best = { kind:'npc', label:'Talk to '+npc.def.name, npcRef:npc }; bestD=d; }
+      if (d < 2.8 && d < bestD){ best = { kind:'npc', label:'Talk to '+npc.def.name, npcRef:npc }; bestD=d; }
     }
     nearestInteractable = best;
     const prompt = el('interact-prompt');
@@ -1860,8 +1623,10 @@ function createGame(){
       const dlen = Math.hypot(dx,dz)||1;
       const inWater = terrainHeight(playerState.x,playerState.z) < WATER_LEVEL+0.3;
       const mult = inWater ? 0.45 : 1;
-      playerState.x += (dx/dlen)*spd*mult*dt;
-      playerState.z += (dz/dlen)*spd*mult*dt;
+      const step=spd*mult*dt*Math.min(1,len)/dlen;
+      const clear=(x,z)=>canStand(x,z)&&(playerState.y>1.05||!rails.some(([a,b])=>Math.abs(a-x)<.34&&Math.abs(b-z)<1.22));
+      if(clear(playerState.x+dx*step,playerState.z))playerState.x+=dx*step;
+      if(clear(playerState.x,playerState.z+dz*step))playerState.z+=dz*step;
       const targetHeading = Math.atan2(dx/dlen, dz/dlen);
       let diff = targetHeading - playerState.heading;
       while (diff>Math.PI) diff-=Math.PI*2; while (diff<-Math.PI) diff+=Math.PI*2;
@@ -1872,17 +1637,22 @@ function createGame(){
     playerState.x = Math.max(WORLD_X_MIN+3, Math.min(WORLD_X_MAX-3, playerState.x));
     playerState.z = Math.max(WORLD_Z_MIN+3, Math.min(WORLD_Z_MAX-6, playerState.z));
 
-    const groundY = terrainHeight(playerState.x, playerState.z);
+    const groundY = floorAt(playerState.x, playerState.z);
     const jumpPressed = keys[' '] || (window.mobileJumpQueued && window.mobileJumpQueued());
+    keys[' ']=false;
     if (playerState.onGround && jumpPressed){ playerState.vy = JUMP_V; playerState.onGround = false; }
+    if(playerState.y>groundY+.01)playerState.onGround=false;
     playerState.vy += GRAVITY*dt;
     playerState.y += playerState.vy*dt;
     if (playerState.y <= groundY){ playerState.y = groundY; playerState.vy = 0; playerState.onGround = true; }
 
     player.position.set(playerState.x, playerState.y, playerState.z);
     player.rotation.y = playerState.heading;
+    shade.position.set(playerState.x,groundY+.024,playerState.z);
+    shade.visible=groundY>WATER_LEVEL;
+    shade.scale.setScalar(Math.max(.5,1-(playerState.y-groundY)*.24));
 
-    const walkT = performance.now()*0.012;
+    const walkT = clock.elapsedTime*(playerState.running?14:10);
     if (playerState.speed > 0.1){
       const amp = playerState.running ? 0.9 : 0.55;
       pLegL.rotation.x = Math.sin(walkT)*amp; pLegR.rotation.x = -Math.sin(walkT)*amp;
@@ -1895,29 +1665,31 @@ function createGame(){
     updateCompass();
   }
 
+
   function updateCamera(){
-    const eye = new THREE.Vector3(playerState.x, playerState.y+1.5, playerState.z);
-    const dist = camState.dist;
-    let camX = eye.x + Math.sin(camState.theta)*Math.cos(camState.phi)*dist;
-    let camZ = eye.z + Math.cos(camState.theta)*Math.cos(camState.phi)*dist;
-    let camY = eye.y + Math.sin(camState.phi)*dist;
-    const groundAtCam = terrainHeight(camX,camZ);
-    if (camY < groundAtCam+0.6) camY = groundAtCam+0.6;
-    camera.position.set(camX,camY,camZ);
+    const eye=new THREE.Vector3(playerState.x,playerState.y+1.96,playerState.z);
+    const direction=new THREE.Vector3(Math.sin(camState.theta)*Math.cos(camState.phi),Math.sin(camState.phi),Math.cos(camState.theta)*Math.cos(camState.phi));
+    let dist=camState.dist;
+    for(let d=.3;d<=dist;d+=.17){
+      const x=eye.x+d*direction.x,z=eye.z+d*direction.z;
+      if(!canStand(x,z,.17)||eye.y+d*direction.y<floorAt(x,z)+.24){dist=Math.max(.1,d-.22);break}
+    }
+    player.visible=dist>1.02;
+    camera.position.copy(eye).addScaledVector(direction,dist);
     camera.lookAt(eye);
   }
-
   function updateCompass(){
-    const names = ["NORTH VILLAGE OUTSKIRTS","ABOUT ME TRAIL","EXPERIENCE ROAD","TECH LAB DISTRICT","PROJECT GARAGE ROAD","ACHIEVEMENT GROUNDS","CONTRIBUTIONS WAY","FINAL STRETCH"];
+    const names = ["VILLAGE GREEN","ABOUT ME TRAIL","EXPERIENCE ROAD","TECH LAB DISTRICT","PROJECT GARAGE ROAD","ACHIEVEMENT GROUNDS","CONTRIBUTIONS WAY","FINAL STRETCH"];
     const idx = Math.min(names.length-1, Math.floor(Math.max(0,playerState.z)/16));
-    el('compass').textContent = discovered.size >= LOCATIONS.length ? "JOURNEY COMPLETE — YOU'VE SEEN IT ALL" : names[idx];
+    const close=LOCATIONS.find(loc=>Math.hypot(loc.pos[0]-playerState.x,loc.pos[1]-playerState.z)<9);
+    el('compass').textContent=close?close.name.toUpperCase():distToLake(playerState.x,playerState.z)<17?'FISHING LAKE':names[idx];
   }
 
   /* ---------- day / night cycle ---------- */
-  let dayTime = 0.28;
-  const DAY_LENGTH = 260;
+  let dayTime = 0.128;
+  const DAY_LENGTH = 640;
   const skyColors = {
-    day:   new THREE.Color(0xbcd9f0),
+    day:   new THREE.Color(0xffeac8),
     dusk:  new THREE.Color(0xf3a86b),
     night: new THREE.Color(0x0b1026)
   };
@@ -1925,18 +1697,28 @@ function createGame(){
     dayTime += dt/DAY_LENGTH; if (dayTime>1) dayTime-=1;
     const sunAngle = dayTime*Math.PI*2;
     const sunHeight = Math.sin(sunAngle);
-    sun.position.set(Math.cos(sunAngle)*80, Math.max(sunHeight,0.05)*80+10, 40);
-    sun.target.position.set(0,0,40);
+
     const dayFactor = Math.max(0, sunHeight);
     const duskFactor = Math.max(0, 1-Math.abs(sunHeight)*3);
     let sky;
     if (sunHeight > 0.15) sky = skyColors.day.clone();
     else if (sunHeight > -0.15) sky = skyColors.day.clone().lerp(skyColors.night, 1-((sunHeight+0.15)/0.3)).lerp(skyColors.dusk, 0.5*duskFactor);
     else sky = skyColors.night.clone();
+
+    const p=playerState;
+    sun.target.position.set(p.x,0,p.z);
+    sun.position.set(p.x-75*Math.cos(sunAngle),Math.max(12,58*dayFactor),p.z+25);
+    skyDome.position.copy(camera.position);
+    skyMat.uniforms.horizon.value.copy(sky);
+    skyMat.uniforms.topSky.value.setHex(0x0b1435).lerp(new THREE.Color(0x2689da),Math.min(1,dayFactor*2));
+    skyMat.uniforms.lightDir.value.set(-.56*Math.cos(sunAngle),.43*dayFactor,1).normalize();
+    skyMat.uniforms.power.value=dayFactor;
     scene.background = sky;
     scene.fog.color = sky;
-    sun.intensity = 0.15 + dayFactor*1.1;
-    hemi.intensity = 0.25 + dayFactor*0.75;
+    sun.intensity = 0.08 + dayFactor*.75;
+    hemi.intensity=.4+.39*dayFactor;
+    sun.color.setHex(0xffdea0);
+    waterMesh.material.uniforms.day.value=.29+.71*dayFactor;
     starMat.opacity = THREE.MathUtils.clamp(1-dayFactor*3, 0, 0.9);
     if (fireflies) fireflies.material.opacity = THREE.MathUtils.clamp(1-dayFactor*2.4, 0, 0.85);
     updateClockUI((dayTime*24 + 6) % 24);
@@ -1945,10 +1727,7 @@ function createGame(){
   /* ---------- ambient animation ---------- */
   const clock = new THREE.Clock();
   function updateAmbient(t, dt){
-    treeLeafGroups.forEach(group=>{
-      group.children.forEach(leaf=>{ leaf.rotation.z = Math.sin(t*0.8 + leaf.userData.seed)*0.05; });
-    });
-    if (waterMesh){ waterMesh.material.opacity = 0.72 + Math.sin(t*0.6)*0.04; }
+    waterMesh.material.uniforms.time.value=t;
     clouds.forEach(c=>{ c.position.x += c.userData.speed*dt; if (c.position.x > HALF*1.3) c.position.x = -HALF*1.3; });
     birds.forEach(b=>{
       b.userData.angle += b.userData.speed*dt;
@@ -1966,7 +1745,11 @@ function createGame(){
       pos.needsUpdate = true;
     }
     worldGroup.traverse(obj=>{
-      if (!obj.userData) return;
+      if(obj.userData.smoke!==undefined){
+        const phase=(obj.userData.smoke+t*.84)%6;
+        obj.position.set(.17*phase,phase*.57,Math.sin(phase)*.12);obj.scale.setScalar(.46+phase*.26);
+        obj.material.opacity=.53-.087*phase;
+      }
       if (obj.userData.spin) obj.rotation.y += dt*(obj.userData.spinSpeed||0.8);
       if (obj.userData.pulse && obj.material){
         obj.material.opacity = obj.userData.baseOpacity + Math.sin(t*2 + obj.userData.pulseSeed)*0.15;
@@ -1992,10 +1775,10 @@ function createGame(){
     "Don't forget to check out Gautam's achievements!",
     "Do connect with him on LinkedIn before you head out!",
     "The Tech Lab has his full stack on display.",
-    "Swing by the Project Garage — real shipped work in there.",
-    "180+ day coding streak. Worth a look in Contributions.",
+    "Swing by the Project Garage — explore the project notes.",
+    "See the merged changes at the open source workshop.",
     "Got a minute? The About House has his story.",
-    "Four internships, one story — check out Experience.",
+    "Five internships, one story — check out Experience.",
     "Say hi — his email's waiting at the Contact tower."
   ];
   let beeTipTimer = null, beeTipIndex = 0;
@@ -2006,7 +1789,7 @@ function createGame(){
     tipEl.classList.add('show');
     setTimeout(()=>tipEl.classList.remove('show'), 5200);
   }
-  function startBeeTips(){ showBeeTip(); beeTipTimer = setInterval(()=>{ if(currentState===AppState.PLAYING) showBeeTip(); }, 15000); }
+  function startBeeTips(){ beeTipTimer = setInterval(()=>{ if(currentState===AppState.PLAYING) showBeeTip(); }, 15000); }
   function stopBeeTips(){ clearInterval(beeTipTimer); el('bee-tip').classList.remove('show'); }
 
   /* ---------- in-game clock ---------- */
@@ -2029,7 +1812,7 @@ function createGame(){
 
     const viewRadius = 44;
     const scale = (W/2 - 6) / viewRadius;
-    const cosF = Math.cos(playerState.heading), sinF = -Math.sin(playerState.heading);
+    const cosF = Math.cos(camState.theta), sinF = Math.sin(camState.theta);
     function toScreen(x,z){
       const dx = x - playerState.x, dz = z - playerState.z;
       const rx = dx*cosF - dz*sinF, rz = dx*sinF + dz*cosF;
@@ -2066,9 +1849,10 @@ function createGame(){
   function drawMap(){
     const cv = el('map-canvas'); const ctx = cv.getContext('2d');
     ctx.clearRect(0,0,cv.width,cv.height);
-    ctx.fillStyle = '#0d0d12'; ctx.fillRect(0,0,cv.width,cv.height);
-    const scale = cv.width/(HALF*2.3);
-    const toXY = (x,z)=>({ x: cv.width/2 + x*scale, y: 40 + (z+10)*scale });
+    ctx.fillStyle='#122936';ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.fillStyle='#172f3c';for(let x=0;x<560;x+=28)for(let y=0;y<560;y+=28)ctx.fillRect(x,y,27,27);
+    const scale = cv.height/168;
+    const toXY = (x,z)=>({ x: cv.width/2 - x*scale, y: 487 - z*scale });
     ctx.strokeStyle = 'rgba(203,185,143,0.6)'; ctx.lineWidth=3;
     PATH_SEGMENTS.forEach(seg=>{
       const a=toXY(seg[0][0],seg[0][1]), b=toXY(seg[1][0],seg[1][1]);
@@ -2076,15 +1860,20 @@ function createGame(){
     });
     const hub = toXY(0,0);
     ctx.fillStyle = '#e5e5ea'; ctx.beginPath(); ctx.arc(hub.x,hub.y,6,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#9a9aa5'; ctx.font='10px Space Grotesk'; ctx.textAlign='center'; ctx.fillText('VILLAGE', hub.x, hub.y-12);
+    ctx.fillStyle='#f0cb8a';ctx.font='bold 13px Inter'; ctx.textAlign='left';ctx.fillText('Village',hub.x+15,hub.y+8);
+    const lake=toXY(-8,96);
+    ctx.fillStyle='#277eaa';ctx.beginPath();ctx.arc(lake.x,lake.y,27,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='white';ctx.font='12px Inter';ctx.fillText('Fishing',lake.x+34,lake.y);
     LOCATIONS.forEach(loc=>{
       const p = toXY(loc.pos[0],loc.pos[1]);
       ctx.fillStyle = '#'+loc.color.toString(16).padStart(6,'0');
       ctx.beginPath(); ctx.arc(p.x,p.y,7,0,Math.PI*2); ctx.fill();
       if (discovered.has(loc.id)){ ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(p.x,p.y,10,0,Math.PI*2); ctx.stroke(); }
-      ctx.fillStyle = '#d6d6dc'; ctx.font='10px Space Grotesk'; ctx.textAlign='center'; ctx.fillText(loc.name, p.x, p.y+20);
+      ctx.fillStyle='#eef3f4';ctx.font='bold 14px Inter';
+      const sign=loc.pos[0]>0?-1:1;
+      ctx.textAlign=sign>0?'left':'right';ctx.fillText(loc.name,p.x+sign*14,p.y+5);
     });
-    const pp = toXY(playerState.x, playerState.z);
+    const pp = toXY(playerState.x, playerState.z); pp.x=Math.max(7,Math.min(cv.width-7,pp.x));pp.y=Math.max(7,Math.min(cv.height-7,pp.y));
     ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(pp.x,pp.y,5,0,Math.PI*2); ctx.fill();
   }
 
@@ -2105,7 +1894,8 @@ function createGame(){
     requestAnimationFrame(animate);
     const dt = Math.min(0.05, clock.getDelta());
     const t = clock.elapsedTime;
-    if (currentState === AppState.PLAYING){ updatePlayer(dt); }
+    if(currentState!==AppState.PLAYING)return;
+    updatePlayer(dt);
     updateNPCs(t, dt);
     updateCamera();
     updateDayNight(dt);
@@ -2119,6 +1909,13 @@ function createGame(){
     stop(){ running = false; stopBeeTips(); },
     openFishing, closeFishing: closeFishingInternal, checkQuests: checkQuestCompletion,
     setInputEnabled(v){ inputEnabled = v; if(!v){ Object.keys(keys).forEach(k=>keys[k]=false); } },
+    travel(index){
+      const [x,z]=index===8?[6.65,96]:index===9?[0,-4]:[LOCATIONS[index].pos[0],LOCATIONS[index].pos[1]-7.2];
+      Object.assign(playerState,{x,z,y:floorAt(x,z),heading:0,vy:0,onGround:true,speed:0});
+      camState.theta=index===8?Math.PI/2:Math.PI;camState.phi=index===8?.31:.09;
+      keys[" "]=false;joyVec={x:0,y:0};
+      playerState.heading=index===8?-Math.PI/2:0;closeMap();updateInteractionProximity();
+    },
     drawMap
   };
 }

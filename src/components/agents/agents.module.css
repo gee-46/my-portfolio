@@ -1,0 +1,107 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  contain: strict;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.layer[data-mode="off"], .layer[data-mode="stopped"] {
+  visibility: hidden;
+}
+
+.sprite:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: .3em;
+}
+
+.sprite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(-100px,-100px,0);
+  will-change: transform;
+  padding: .32em .55em .32em .4em;
+  font-family: var(--mono);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  font-weight: 700;
+  border-radius: .4em;
+  color: #08080b;
+}
+
+.pointer {
+  position: absolute;
+  top: -1.55em;
+  left: -1.55em;
+}
+
+.controls {
+  position: fixed;
+  z-index: 31;
+  display: flex;
+  align-items: center;
+  bottom: max(env(safe-area-inset-bottom), 2.5svh);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 5px 5px 1.35em;
+  border: 1px solid #ffffff1f;
+  background: #09090ded;
+  color: #f2f2f2;
+  font: 500 clamp(10px,.85vw,13px)/1 var(--mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: 99px;
+}
+
+.controls span::before {
+  content: "";
+  display: inline-block;
+  margin-right: .65em;
+  width: .5em;
+  height: .5em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+}
+
+.controls button {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 3em;
+  padding: 0 1em;
+  border-radius: inherit;
+  text-transform: inherit;
+  transition: background .2s;
+}
+
+.controls button:disabled { opacity: .4; }
+.controls button:enabled:hover { background: #ffffff18; }
+.controls button:last-child { background: var(--red); color: #08080b; font-weight: 700; }
+.controls button:last-child:hover { background: #ff5946; }
+.controls svg { width: 1.2em; height: 1.2em; }
+
+@media (pointer: coarse) {
+  .controls button { min-height: 40px; min-width: 40px; justify-content: center; }
+}
+
+@media (max-width: 380px) {
+  .controls button { padding-inline: .55em; }
+  .controls { padding-left: .85em; font-size: 9px; }
+}
+
+@media (max-width: 719px) {
+  .sprite { font-size: .9em; }
+}
+
+.controls button.directory {padding:0 .45em 0 0}
+.links {margin:auto;background:#101015;border:1px solid var(--line);color:white;width:min(90vw,400px);padding:24px;font:14px var(--mono)}
+.links::backdrop {background:#000c}
+.links form {display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:12px;text-transform:uppercase}
+.links a {display:inline-block;width:50%;padding-block:14px}
+.links a:hover{text-decoration:underline}
+.sprite[data-state="WRITING"]{z-index:2;opacity:1}

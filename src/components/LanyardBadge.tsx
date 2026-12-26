@@ -35,6 +35,7 @@ export interface LanyardBadgeProps {
   modelUrl?: string;
   className?: string;
   hasDropped?: boolean;
+  onReady?: () => void;
   debug?: boolean;
 }
 
@@ -54,6 +55,7 @@ export default function LanyardBadge({
   modelUrl = DEFAULTS.modelUrl,
   className,
   hasDropped = true,
+  onReady,
   debug = false,
 }: LanyardBadgeProps) {
   return (
@@ -77,10 +79,11 @@ export default function LanyardBadge({
             strapLabel={strapLabel}
             modelUrl={modelUrl}
             hasDropped={hasDropped}
+            onReady={onReady}
           />
         </Physics>
 
-        <Environment resolution={256}>
+        <Environment resolution={64}>
           <group rotation={[Math.PI / 2, 0, 0]}>
             <Lightformer intensity={2.5} color="white" position={[0, -1, 5]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
             <Lightformer intensity={3.5} color="#c084fc" position={[-1, -1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
@@ -100,6 +103,7 @@ interface BandProps {
   strapLabel: string;
   modelUrl: string;
   hasDropped?: boolean;
+  onReady?: () => void;
   maxSpeed?: number;
   minSpeed?: number;
 }
@@ -116,9 +120,11 @@ function Band({
   strapLabel,
   modelUrl,
   hasDropped = true,
+  onReady,
   maxSpeed = 50,
   minSpeed = 10,
 }: BandProps) {
+  useEffect(()=>{onReady?.()},[onReady]);
   const band = useRef<THREE.Mesh>(null!);
   const fixed = useRef<RapierRigidBody>(null!);
   const j1 = useRef<RapierRigidBody>(null!);
@@ -282,6 +288,7 @@ function Band({
   };
 
   const handlePointerDown = (e: any) => {
+    e.stopPropagation();
     isPointerDown.current = true;
     pointerDownPos.current = { x: e.clientX, y: e.clientY };
     (e.target as any).setPointerCapture?.(e.pointerId);
@@ -299,6 +306,8 @@ function Band({
   };
 
   const handlePointerUp = (e: any) => {
+    e.stopPropagation();
+    if (!isPointerDown.current) return;
     isPointerDown.current = false;
     (e.target as any).releasePointerCapture?.(e.pointerId);
 
@@ -351,10 +360,6 @@ function Band({
             onPointerCancel={() => {
               isPointerDown.current = false;
               setIsDragging(false);
-            }}
-            onDoubleClick={(e) => {
-              e.stopPropagation();
-              toggleFlip();
             }}
           >
             <group ref={cardMeshRef}>

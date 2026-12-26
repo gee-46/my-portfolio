@@ -35,3 +35,15 @@ build_output.txt
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+__pycache__/
+
+# Local recordings, reference material and generated QA output
+/docs/qa/
+/docs/reference/
+*.mp4
+!public/adventure-preview.mp4
+*.blend
+*.blend1
+.env*
+!.env.example

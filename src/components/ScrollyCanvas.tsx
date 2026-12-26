@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useScroll, useTransform, useMotionValueEvent } from "framer-motion";
 import Overlay from "./Overlay";
 
@@ -47,7 +47,7 @@ export default function ScrollyCanvas() {
         }
     }, []);
 
-    const renderFrame = (index: number) => {
+    const renderFrame = useCallback((index: number) => {
         if (images.length === 0) return;
         const canvas = canvasRef.current;
         if (!canvas) return;
@@ -66,7 +66,7 @@ export default function ScrollyCanvas() {
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
-    };
+    }, [images]);
 
     useMotionValueEvent(frameIndex, "change", (latest) => {
         // Use requestAnimationFrame to avoid blocking the main thread 
@@ -92,7 +92,7 @@ export default function ScrollyCanvas() {
         handleResize();
 
         return () => window.removeEventListener("resize", handleResize);
-    }, [images]);
+    }, [images, frameIndex, renderFrame]);
 
     return (
         <div ref={containerRef} className="relative h-[500vh] bg-[#121212]">

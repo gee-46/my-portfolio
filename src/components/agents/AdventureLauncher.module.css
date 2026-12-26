@@ -1,0 +1,92 @@
+.launcher {
+  position: fixed;
+  z-index: 31;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(2.5svh, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 99px;
+  border: 1px solid #ffd16a66;
+  background: #100f0ff5;
+  color: #ffd16a;
+  box-shadow: 0 4px 22px #0006, 0 0 20px #ed382120;
+  font: 600 13px/1 var(--mono);
+  white-space: nowrap;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffe99b, #ffb535);
+  color: #100e09;
+  pointer-events: none;
+}
+
+.title { color: #fff5dd }
+.short, .cursor { display: none }
+.launcher:is(:hover, :focus-visible) { border-color: currentColor }
+.launcher:focus-visible { outline: 2px solid white; outline-offset: 4px }
+
+.preview {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  width: min(280px, 80vw);
+  padding-bottom: 12px;
+}
+
+.preview video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 16px;
+  border: 1px solid #ffd16a80;
+  box-shadow: 0 10px 32px #0009;
+}
+
+@media (max-width: 900px) {
+  .launcher {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: calc(max(2.5svh, env(safe-area-inset-bottom)) + 64px);
+    gap: 7px;
+    padding-right: 11px;
+  }
+  .badge { width: 32px; height: 32px }
+  .title { display: none }
+  .short { display: inline }
+}
+
+@media (min-height: 480px) {
+  .launcher[data-flying="true"] .badge {
+    position: relative;
+    animation: dock 2.6s cubic-bezier(.4, 0, .25, 1) both;
+  }
+  .launcher[data-flying="true"] .cursor {
+    display: block;
+    position: absolute;
+    top: -13px;
+    left: -13px;
+    color: #ffd16a;
+    animation: fade 2.6s both;
+  }
+}
+
+@keyframes dock {
+  0% { transform: translate(8vw, -54svh) scale(.5); opacity: 0 }
+  15% { opacity: 1 }
+  32% { transform: translate(-10vw, -45svh) scale(.8); border-radius: 8px }
+  58% { transform: translate(2vw, -29svh) scale(.85); border-radius: 8px }
+  83% { transform: translate(-3vw, -8svh) }
+  94% { transform: translateY(2px) scale(1.08) }
+  100% { transform: none }
+}
+
+@keyframes fade {
+  0%, 70% { opacity: 1 }
+  88%, 100% { opacity: 0 }
+}
