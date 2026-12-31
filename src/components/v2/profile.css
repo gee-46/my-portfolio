@@ -68,7 +68,7 @@
 
 .profile-bio {
   display: grid;
-  grid-template-columns: 36% 39%;
+  grid-template-columns: 32% 34%;
   column-gap: 4%;
   line-height: 1.55;
   font-size: clamp(14px, 1.12vw, 22px);

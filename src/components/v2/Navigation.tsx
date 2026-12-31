@@ -12,11 +12,16 @@ export default function Navigation(){
       const current = sections.filter(s=>s.getBoundingClientRect().top <= innerHeight*.36).pop()?.id;
       setActive(current === "recognition" ? "experience" : current || "home");
     }
-    function close(){setOpen(false)}
+    let width = innerWidth;
+    function resize(){
+      if (width !== innerWidth) setOpen(false);
+      width = innerWidth;
+      update();
+    }
     update();
     addEventListener("scroll",update,{passive:true});
-    addEventListener("resize",close);
-    return ()=>{removeEventListener("scroll",update); removeEventListener("resize",close)};
+    addEventListener("resize",resize);
+    return ()=>{removeEventListener("scroll",update); removeEventListener("resize",resize)};
   },[]);
   return <header className="topbar" onKeyDown={e=>{
     if(e.key==="Escape"){setOpen(false);toggle.current?.focus()}
@@ -24,7 +29,7 @@ export default function Navigation(){
     <div className="wrap">
       <a href="#home" className="brand display" aria-label="Gautam N Chipkar home" onClick={()=>setOpen(false)}>G</a>
       <button className="toggle" ref={toggle} aria-label="Toggle navigation" aria-controls="menu" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
-      <nav id="menu" aria-label="Main" data-open={open}>
+      <nav id="menu" aria-label="Main" data-open={open} data-lenis-prevent>
         {links.map(label=><a key={label} href={"#"+(label==="Experience"?"recognition":label.toLowerCase().replace(" ","-"))} aria-current={active===label.toLowerCase().replace(" ","-")?"location":undefined} onClick={()=>setOpen(false)}>{label}</a>)}
       </nav>
     </div>

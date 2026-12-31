@@ -33,7 +33,7 @@ export function scrollRibbon(canvas: HTMLCanvasElement) {
     ctx.clearRect(0, 0, width, height);
     if (!scroll) return;
 
-    const mobile = width < 760;
+    const mobile = width <= 760;
     const phase = scroll / height * 1.85;
     const energy = Math.min(1, Math.abs(target - scroll) / (height * .2));
     const intensity = Math.min(1, scroll / (height * .45)) * (mobile ? .72 : 1);

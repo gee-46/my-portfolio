@@ -2,7 +2,7 @@
   position: fixed;
   z-index: 31;
   right: max(24px, env(safe-area-inset-right));
-  bottom: max(2.5svh, env(safe-area-inset-bottom));
+  bottom: var(--dock-inset);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -52,13 +52,21 @@
 @media (max-width: 900px) {
   .launcher {
     right: max(14px, env(safe-area-inset-right));
-    bottom: calc(max(2.5svh, env(safe-area-inset-bottom)) + 64px);
     gap: 7px;
     padding-right: 11px;
   }
   .badge { width: 32px; height: 32px }
   .title { display: none }
   .short { display: inline }
+}
+
+@media (max-width: 575px) and (min-height: 781px) {
+  .launcher { bottom: calc(var(--dock-inset) + 64px); }
+}
+
+@media (max-width: 575px) and (max-height: 780px) {
+  .launcher { bottom: auto; top: clamp(10px, 1.5vh, 22px); right: 6%; }
+  .preview { top: 100%; bottom: auto; padding: 12px 0 0; }
 }
 
 @media (min-height: 480px) {
